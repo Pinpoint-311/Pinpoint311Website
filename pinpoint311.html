@@ -2407,6 +2407,12 @@
     .rf-cta .section-sub { margin:0 auto }
     .rf-cta-h2 { font-size:clamp(1.9rem, 4vw, 2.75rem); font-weight:700; letter-spacing:-0.025em; margin-bottom:.75rem }
 
+
+    .rf-rot { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.45rem .6rem; font-size:clamp(1.1rem, 2.2vw, 1.5rem); font-weight:500; color:rgba(255,255,255,.82); margin:-.25rem auto 1.5rem; letter-spacing:-0.01em }
+    .rf-rot-wrap { display:inline-block; height:1.6em; overflow:hidden; vertical-align:middle; background:var(--green-dim); border:1px solid var(--green-border); border-radius:10px; padding:0 .7rem; min-width:7.5em; text-align:left }
+    .rf-rot-track { display:flex; flex-direction:column; color:var(--green); font-weight:600 }
+    .rf-rot-track span { display:block; height:1.6em; line-height:1.6em; white-space:nowrap }
+    @media (prefers-reduced-motion: reduce) { .rf-rot-track { transform:none !important; transition:none !important } }
     @media (max-width: 960px) {
       .rf-split, .rf-row { grid-template-columns:1fr; gap:2rem }
       .rf-row-flip .rf-row-text { order:0 }
@@ -2456,8 +2462,13 @@
 
   <!-- ── HERO ── -->
   <section class="hero rf-hero">
-    <p class="rf-eyebrow">Open-source 311 software</p>
     <h1 class="rf-h1">The free 311 platform for municipalities.</h1>
+    <p class="rf-rot">
+      <span aria-hidden="true">That means more budget for</span>
+      <span class="rf-rot-wrap" aria-hidden="true"><span class="rf-rot-track" id="rotTrack"><span>potholes</span><span>sidewalks</span><span>street lights</span><span>parks</span><span>water lines</span><span>schools</span><span>crosswalks</span><span>drainage</span><span>potholes</span></span></span>
+      <span aria-hidden="true">— not software.</span>
+      <span class="sr-only">That means more budget for roads, parks and schools, not software.</span>
+    </p>
     <p class="rf-lede">Residents report problems from a phone, without an account. Staff work from one queue with a map
       and the context to act. Your town runs it on its own server and keeps the data.</p>
     <div class="rf-actions">
@@ -2486,7 +2497,6 @@
   <section class="rf-why" id="compare">
     <div class="container rf-split">
       <div>
-        <p class="section-label">Why Pinpoint 311</p>
         <h2 class="section-h2 rf-h2">Between a shared inbox and an expensive contract.</h2>
         <p class="section-sub">Many towns still take requests by email and phone. Pinpoint 311 gives staff a real request
           system without a license fee. Optional services such as AI, translation and text messages cost what the
@@ -2520,7 +2530,6 @@
   <!-- ── WALK-THROUGH ── -->
   <section class="rf-walk" id="product">
     <div class="container">
-      <p class="section-label">How it works</p>
       <h2 class="section-h2 rf-h2">One system, three kinds of users.</h2>
 
       <div class="rf-row">
@@ -2569,7 +2578,6 @@
   <!-- ── FEATURES ── -->
   <section class="rf-features" id="features">
     <div class="container">
-      <p class="section-label">Features</p>
       <h2 class="section-h2 rf-h2">What's in the current release.</h2>
       <p class="section-sub">Every feature below is in the software today and free to use. Services marked optional need an account with a provider.</p>
       <div class="fx-grid"><div class="fx-group"><h3>Reporting</h3><ul><li>Report without an account: category, map pin or address, description, up to three photos.</li><li>A private tracking link with status, staff replies and history.</li><li>More than 100 languages with translation turned on.</li><li>Some categories can be kept off the public map, or not ask for a location at all.</li><li>A public map and list of what neighbors reported, without personal details.</li></ul></div><div class="fx-group"><h3>Photos and moderation</h3><ul><li>With photo screening on, faces and license plates are blurred before a photo is stored.</li><li>Location data is removed from every photo.</li><li>Explicit text and images are refused; milder language is flagged for staff.</li></ul></div><div class="fx-group"><h3>Staff queue</h3><ul><li>Assigned to Me, My Departments and All Departments, on a list or a map.</li><li>Public replies to the resident, internal notes and @-tags for colleagues.</li><li>Log phone and walk-in requests in the same queue.</li><li>Printable work orders with a map, a QR code and the history at that location.</li><li>Legal holds, hiding a report from public view, and sending it to another agency.</li></ul></div><div class="fx-group"><h3>Triage and AI</h3><ul><li>Context from the town's own data: nearby similar reports, critical sites, weather, parcel or zone.</li><li>AI suggests a priority and a summary. Staff accept or change it; nothing is applied automatically.</li><li>Statistics: response times against each category's target, redirects, and a spatial bias check.</li></ul></div><div class="fx-group"><h3>Maps and GIS</h3><ul><li>Google Maps, Esri ArcGIS, Azure Maps or Apple MapKit, with the town boundary.</li><li>Map layers for parcels, parks, zones and assets, imported from a file or an ArcGIS link.</li><li>Residents can pick the exact streetlight or hydrant on layers the town shows them.</li><li>Road-based routing sends county and state roads to the right agency.</li></ul></div><div class="fx-group"><h3>Administration</h3><ul><li>Branding, users and roles, departments, categories and routing, set in the browser.</li><li>Sign-in through the town's identity provider: Microsoft Entra ID, Okta, Auth0 or OIDC.</li><li>Feature modules: switch on only what the town uses.</li><li>Email and text-message providers of the town's choice.</li></ul></div><div class="fx-group"><h3>Records and security</h3><ul><li>The clerk sets records retention; legal holds override it.</li><li>Every staff and administrator action is in a tamper-evident, hash-chained audit log.</li><li>Resident contact details are encrypted with a key the town controls.</li><li>Passwords and keys can be kept in the town's own key vault.</li></ul></div><div class="fx-group"><h3>Integrations and operations</h3><ul><li>Open311 GeoReport v2 API, with keys the town issues.</li><li>Connectors for Accela, Esri ArcGIS, Tyler, Open311 or any REST system.</li><li>Signed releases: a second administrator approves each update, with rollback.</li><li>Encrypted backups and a system health page.</li></ul></div><div class="fx-group"><h3>Research Lab</h3><ul><li>An optional module for analysts and universities.</li><li>Six research packs an admin turns on one at a time.</li><li>CSV and GeoJSON exports that leave out free text and contact details.</li></ul></div></div>
@@ -2584,7 +2592,6 @@
       <div class="ai-inner">
         <div>
           <div class="reveal">
-            <div class="section-label">AI, when you want it</div>
             <h2 class="section-h2 rf-h2">AI suggests. Staff decide.</h2>
             <p class="section-sub" style="margin-top:.75rem">AI is optional and works with the provider you choose. Its
               suggestions are never applied on their own; staff accept or change them, and the audit log records who
@@ -2720,7 +2727,6 @@
   <section class="research-section">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Research Suite</div>
         <h2 class="section-h2 rf-h2">A research lab for analysts and universities.</h2>
         <p class="section-sub" style="margin-top:.6rem">A privacy-preserving analytics layer with PII redaction, address
           anonymization, and location fuzzing — designed for external researchers studying municipal equity and
@@ -2767,7 +2773,6 @@
   <section class="cost-section" id="cost">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Pricing</div>
         <h2 class="section-h2 rf-h2">The software is free. You pay only for services you turn on.</h2>
         <p class="section-sub" style="margin-top:.6rem">Every feature and every update is free. Maps, AI, translation and text messages are optional and billed by
           the provider you choose. The estimates below come from the project's cost guide.</p>
@@ -2888,7 +2893,6 @@
   <section class="rf-tech" id="tech">
     <div class="container rf-split">
       <div>
-        <p class="section-label">Under the hood</p>
         <h2 class="section-h2 rf-h2">Runs on a small server you control.</h2>
         <p class="section-sub">One Linux host with Docker. 2 vCPUs and 4 GB of RAM is the recommended size. HTTPS
           certificates are set up automatically.</p>
@@ -2911,7 +2915,6 @@
   <!-- ── SECURITY ── -->
   <section class="rf-security" id="security">
     <div class="container">
-      <p class="section-label">Security and privacy</p>
       <h2 class="section-h2 rf-h2">Built to be checked, not taken on trust.</h2>
       <div class="rf-sec-grid">
         <div><h3>Your sign-in</h3><p>Staff sign in through the town's identity provider (Microsoft Entra ID, Okta, Auth0 or OIDC), so multi-factor authentication and offboarding follow your policies.</p></div>
@@ -3065,6 +3068,19 @@
         document.getElementById('popInput').value = v;
       });
       updateCalc('slider');
+    })();
+
+    // ── HERO: rotating "more budget for …" (skipped when the visitor asks for less motion) ──
+    (function () {
+      const track = document.getElementById('rotTrack');
+      if (!track || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const n = track.children.length - 1; let i = 0;
+      setInterval(() => {
+        i++;
+        track.style.transition = 'transform .5s cubic-bezier(.4,0,.2,1)';
+        track.style.transform = `translateY(-${i * 1.6}em)`;
+        if (i === n) setTimeout(() => { track.style.transition = 'none'; track.style.transform = 'translateY(0)'; i = 0; }, 520);
+      }, 2400);
     })();
 
     // ── SCROLL REVEAL ──
