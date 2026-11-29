@@ -2,7 +2,20 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
-        { "source": "/njmma", "destination": "/njmmaform", "permanent": false },
-        { "source": "/njmma-form", "destination": "/njmmaform", "permanent": false }
+        {
+            "source": "/njmma",
+            "destination": "/",
+            "permanent": false
+        },
+        {
+            "source": "/njmma-form",
+            "destination": "/",
+            "permanent": false
+        },
+        {
+            "source": "/njmmaform",
+            "destination": "/",
+            "permanent": false
+        }
     ]
 }
