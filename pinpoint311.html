@@ -2413,6 +2413,50 @@
     .rf-rot-track { display:flex; flex-direction:column; color:var(--green); font-weight:600 }
     .rf-rot-track span { display:block; height:1.6em; line-height:1.6em; white-space:nowrap }
     @media (prefers-reduced-motion: reduce) { .rf-rot-track { transform:none !important; transition:none !important } }
+
+    /* roles walkthrough */
+    .rf-roles { padding:6rem 0 }
+    .rl-tabs { display:flex; gap:.35rem; margin:2.25rem 0 2.5rem; padding:.3rem; border:1px solid var(--border2); border-radius:12px; width:max-content; max-width:100%; overflow-x:auto; background:rgba(255,255,255,.02) }
+    .rl-tab { appearance:none; border:0; background:transparent; color:var(--muted); font:inherit; font-size:.95rem; font-weight:600; padding:.6rem 1.1rem; border-radius:9px; cursor:pointer; white-space:nowrap }
+    .rl-tab:hover { color:#fff }
+    .rl-tab[aria-selected="true"] { background:rgba(255,255,255,.08); color:#fff }
+    .rl-tab:focus-visible, .rl-step-btn:focus-visible { outline:2px solid var(--purple-light); outline-offset:2px }
+    .rl-panel { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:3rem; align-items:start; margin-bottom:3.5rem }
+    .rl-text { padding-top:.5rem }
+    html:not(.js) .rl-tabs { display:none }
+    .js .rl-panel { margin-bottom:0 }
+    .js .rl-panel[hidden] { display:none }
+    .rl-outcome { font-size:clamp(1.35rem,2.2vw,1.7rem); line-height:1.25; letter-spacing:-.015em; margin-bottom:1.5rem }
+    .rl-steps { list-style:none; display:grid; gap:.25rem; padding:0; margin:0 }
+    .rl-step-btn { appearance:none; display:block; width:100%; text-align:left; background:transparent; border:0; border-left:2px solid var(--border2); color:inherit; font:inherit; padding:.8rem 0 .8rem 1.1rem; cursor:pointer; position:relative }
+    .rl-step-h { display:block; font-weight:600; font-size:1rem; color:rgba(255,255,255,.6); transition:color .25s }
+    .rl-step-d { display:block; font-size:.92rem; line-height:1.55; color:var(--muted); margin-top:.3rem }
+    .js .rl-step-d { display:none }
+    .js .rl-step.is-on .rl-step-d { display:block }
+    .rl-step.is-on .rl-step-btn { border-left-color:var(--purple-light) }
+    .rl-step.is-on .rl-step-h, .rl-step-btn:hover .rl-step-h { color:#fff }
+    .no-js .rl-step-h, html:not(.js) .rl-step-h { color:#fff }
+    .rl-bar { position:absolute; left:-2px; top:0; width:2px; height:100%; overflow:hidden; display:none }
+    .rl-bar span { display:block; width:100%; height:0; background:var(--green) }
+    .js .rl-roles-auto .rl-step.is-on .rl-bar { display:block }
+    .rl-shot { margin:0; border-radius:14px; overflow:hidden; border:1px solid var(--border2); background:var(--navy-2); box-shadow:0 24px 60px -24px rgba(0,0,0,.6) }
+    .rl-stage { position:relative; aspect-ratio:16/10; overflow:hidden }
+    .rl-stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; transition:opacity .35s ease, transform 1.1s cubic-bezier(.4,0,.2,1) }
+    .rl-stage img.out { opacity:0 }
+    .rl-ring { position:absolute; border:2px solid var(--green); border-radius:10px; box-shadow:0 0 0 9999px rgba(10,12,30,.35), 0 0 24px rgba(34,211,165,.35); transition:all .7s cubic-bezier(.4,0,.2,1); pointer-events:none }
+    html:not(.js) .rl-ring { display:none }
+    .rl-more { margin-top:3rem }
+    .rl-more a { color:var(--purple-light); font-weight:600; text-decoration:none }
+    .rl-more a:hover { text-decoration:underline }
+    @media (max-width: 960px) {
+      .rf-roles { padding:4rem 0 }
+      .rl-panel { grid-template-columns:1fr; gap:1.75rem }
+      .rl-shot { order:-1 }
+      .rl-tabs { width:100% }
+      .rl-tab { flex:1; padding:.55rem .6rem; font-size:.88rem }
+    }
+    @media (max-width: 600px) { .rl-tabs { display:grid; grid-template-columns:1fr 1fr; overflow:visible } }
+    @media (prefers-reduced-motion: reduce) { .rl-stage img, .rl-ring { transition:none } }
     @media (max-width: 960px) {
       .rf-split, .rf-row { grid-template-columns:1fr; gap:2rem }
       .rf-row-flip .rf-row-text { order:0 }
@@ -2527,60 +2571,40 @@
 
   <hr class="div-line" />
 
-  <!-- ── WALK-THROUGH ── -->
-  <section class="rf-walk" id="product">
+  <!-- ── WHAT IT CHANGES, BY ROLE ── -->
+  <section class="rf-roles" id="features">
     <div class="container">
-      <h2 class="section-h2 rf-h2">One system, three kinds of users.</h2>
-
-      <div class="rf-row">
-        <div class="rf-row-text">
-          <p class="rf-kicker"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Residents</p>
-          <h3>Report it in a minute, in their language.</h3>
-          <ul class="rf-list">
-            <li>Pick a category, drop a pin or type an address, add up to three photos.</li>
-            <li>The map shows the town's assets, so they can pick the exact streetlight.</li>
-            <li>No account. A private link shows the status and staff replies.</li>
-          </ul>
+      <h2 class="section-h2 rf-h2">What it changes for each person.</h2>
+      <div class="rl-tabs" role="tablist" aria-label="Who uses it"><button class="rl-tab" role="tab" id="rl-tab-residents" aria-controls="rl-residents" aria-selected="true">Residents</button><button class="rl-tab" role="tab" id="rl-tab-staff" aria-controls="rl-staff" aria-selected="false" tabindex="-1">Staff</button><button class="rl-tab" role="tab" id="rl-tab-admins" aria-controls="rl-admins" aria-selected="false" tabindex="-1">Administrators</button><button class="rl-tab" role="tab" id="rl-tab-research" aria-controls="rl-research" aria-selected="false" tabindex="-1">Researchers</button></div>
+      <div class="rl-panel" role="tabpanel" id="rl-residents" aria-labelledby="rl-tab-residents">
+        <div class="rl-text">
+          <h3 class="rl-outcome">Report a problem in a minute and see when it’s fixed.</h3>
+          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/report-form.webp" data-w="1600" data-h="1000" data-focus="24,25,52,49" data-alt="The report form with an address, a satellite map and a photo upload area."><button type="button" class="rl-step-btn"><span class="rl-step-h">No account, no app.</span><span class="rl-step-d">Pick a category, drop a pin or type an address, add photos. On layers the town shows, they can pick the exact streetlight.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/res-track.webp" data-w="1800" data-h="1125" data-focus="7,35,87,30" data-alt="A resident’s tracking page for a blocked fire hydrant, showing its status and timeline."><button type="button" class="rl-step-btn"><span class="rl-step-h">They know it was received.</span><span class="rl-step-d">A private link shows the status, staff replies and the history, so they don’t have to call to ask.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/resident-home.webp" data-w="1600" data-h="1000" data-focus="78.5,1.5,10.5,6.5" data-alt="The resident home page with a language menu and service categories."><button type="button" class="rl-step-btn"><span class="rl-step-h">In their own language.</span><span class="rl-step-d">More than 100 languages when translation is on. Staff reply in English; residents read it in theirs.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
         </div>
-        <figure class="rf-shot"><img src="/product/report-form.webp" width="1600" height="1000" loading="lazy" alt="The report form with an address, a satellite map showing streetlight markers, and a photo upload area." /></figure>
+        <figure class="rl-shot"><div class="rl-stage"><img src="/product/report-form.webp" width="1600" height="1000" loading="lazy" alt="The report form with an address, a satellite map and a photo upload area." /><span class="rl-ring" aria-hidden="true" style="left:24%;top:25%;width:52%;height:49%"></span></div></figure>
       </div>
-
-      <div class="rf-row rf-row-flip">
-        <div class="rf-row-text">
-          <p class="rf-kicker"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> Town staff</p>
-          <h3>One queue, with the context to act.</h3>
-          <ul class="rf-list">
-            <li>Assigned to me, my departments, then all departments.</li>
-            <li>AI suggests a priority and a summary; staff accept or change it.</li>
-            <li>The parcel, nearby schools and the weather are attached automatically.</li>
-          </ul>
+      <div class="rl-panel" role="tabpanel" id="rl-staff" aria-labelledby="rl-tab-staff">
+        <div class="rl-text">
+          <h3 class="rl-outcome">One queue, with what they need to decide.</h3>
+          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/staff-route.webp" data-w="1800" data-h="1124" data-focus="1.5,39,97,13" data-alt="A report with status buttons and its department and assignee."><button type="button" class="rl-step-btn"><span class="rl-step-h">Reports arrive in the right department.</span><span class="rl-step-d">Routing rules assign each report. Staff see their own work first, then their department’s.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-ai.webp" data-w="1800" data-h="1124" data-focus="4,49,92,30" data-alt="An AI analysis panel with a suggested priority and an accept button."><button type="button" class="rl-step-btn"><span class="rl-step-h">Faster triage. Staff still decide.</span><span class="rl-step-d">Optional AI suggests a priority and a summary from nearby sites, the weather and similar reports. Nothing is applied on its own.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-sla.webp" data-w="1800" data-h="1125" data-focus="23,21,75,17" data-alt="Service level performance bars for each category against its target."><button type="button" class="rl-step-btn"><span class="rl-step-h">See where response times slip.</span><span class="rl-step-d">Each category is measured against its own target, so the late ones stand out.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-stats.webp" data-w="1800" data-h="1125" data-focus="60.5,54,39,17" data-alt="The analytics dashboard with totals, a priority bar and a forecast."><button type="button" class="rl-step-btn"><span class="rl-step-h">Plan the week ahead.</span><span class="rl-step-d">A volume forecast, aging high-priority reports, and reports sent to other agencies.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
         </div>
-        <figure class="rf-shot"><img src="/product/staff-detail.webp" width="1300" height="1050" loading="lazy" alt="A staff view of a report with status buttons, department and assignee, and an AI Analysis panel with a suggested priority of 3.4 out of 10." /></figure>
+        <figure class="rl-shot"><div class="rl-stage"><img src="/product/staff-route.webp" width="1800" height="1124" loading="lazy" alt="A report with status buttons and its department and assignee." /><span class="rl-ring" aria-hidden="true" style="left:1.5%;top:39%;width:97%;height:13%"></span></div></figure>
       </div>
-
-      <div class="rf-row">
-        <div class="rf-row-text">
-          <p class="rf-kicker"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg> Administrators</p>
-          <h3>Set it up without a vendor.</h3>
-          <ul class="rf-list">
-            <li>Categories, departments, response targets and routing rules in the browser.</li>
-            <li>Road-based routing for county and state roads.</li>
-            <li>Branding, users and roles, map layers and connected services.</li>
-          </ul>
+      <div class="rl-panel" role="tabpanel" id="rl-admins" aria-labelledby="rl-tab-admins">
+        <div class="rl-text">
+          <h3 class="rl-outcome">Change how the town works without a vendor ticket.</h3>
+          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/admin-categories.webp" data-w="1600" data-h="1000" data-focus="14,18,78,34" data-alt="The service categories page with a card for each category."><button type="button" class="rl-step-btn"><span class="rl-step-h">Add a category in minutes.</span><span class="rl-step-d">Categories, departments and response targets are edited in the browser.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-routing.webp" data-w="1800" data-h="1125" data-focus="60,50,32,10" data-alt="A category editor with three routing modes, road-based routing selected."><button type="button" class="rl-step-btn"><span class="rl-step-h">Road reports reach the right agency.</span><span class="rl-step-d">Road-based routing checks the road at the pin and sends county and state roads to their owner.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-setup.webp" data-w="1800" data-h="1125" data-focus="29.5,28,45,43" data-alt="Service provider cards showing which connected services are working."><button type="button" class="rl-step-btn"><span class="rl-step-h">Use only the services you want.</span><span class="rl-step-d">AI, translation, maps, email and texts are optional, from the provider the town picks. Each shows whether it’s working.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
         </div>
-        <figure class="rf-shot"><img src="/product/admin-categories.webp" width="1600" height="1000" loading="lazy" alt="The Service Categories page with counts of municipal and road-based categories and cards for each category." /></figure>
+        <figure class="rl-shot"><div class="rl-stage"><img src="/product/admin-categories.webp" width="1600" height="1000" loading="lazy" alt="The service categories page with a card for each category." /><span class="rl-ring" aria-hidden="true" style="left:14%;top:18%;width:78%;height:34%"></span></div></figure>
       </div>
-    </div>
-  </section>
-
-  <hr class="div-line" />
-
-  <!-- ── FEATURES ── -->
-  <section class="rf-features" id="features">
-    <div class="container">
-      <h2 class="section-h2 rf-h2">What's in the current release.</h2>
-      <p class="section-sub">Every feature below is in the software today and free to use. Services marked optional need an account with a provider.</p>
-      <div class="fx-grid"><div class="fx-group"><h3>Reporting</h3><ul><li>Report without an account: category, map pin or address, description, up to three photos.</li><li>A private tracking link with status, staff replies and history.</li><li>More than 100 languages with translation turned on.</li><li>Some categories can be kept off the public map, or not ask for a location at all.</li><li>A public map and list of what neighbors reported, without personal details.</li></ul></div><div class="fx-group"><h3>Photos and moderation</h3><ul><li>With photo screening on, faces and license plates are blurred before a photo is stored.</li><li>Location data is removed from every photo.</li><li>Explicit text and images are refused; milder language is flagged for staff.</li></ul></div><div class="fx-group"><h3>Staff queue</h3><ul><li>Assigned to Me, My Departments and All Departments, on a list or a map.</li><li>Public replies to the resident, internal notes and @-tags for colleagues.</li><li>Log phone and walk-in requests in the same queue.</li><li>Printable work orders with a map, a QR code and the history at that location.</li><li>Legal holds, hiding a report from public view, and sending it to another agency.</li></ul></div><div class="fx-group"><h3>Triage and AI</h3><ul><li>Context from the town's own data: nearby similar reports, critical sites, weather, parcel or zone.</li><li>AI suggests a priority and a summary. Staff accept or change it; nothing is applied automatically.</li><li>Statistics: response times against each category's target, redirects, and a spatial bias check.</li></ul></div><div class="fx-group"><h3>Maps and GIS</h3><ul><li>Google Maps, Esri ArcGIS, Azure Maps or Apple MapKit, with the town boundary.</li><li>Map layers for parcels, parks, zones and assets, imported from a file or an ArcGIS link.</li><li>Residents can pick the exact streetlight or hydrant on layers the town shows them.</li><li>Road-based routing sends county and state roads to the right agency.</li></ul></div><div class="fx-group"><h3>Administration</h3><ul><li>Branding, users and roles, departments, categories and routing, set in the browser.</li><li>Sign-in through the town's identity provider: Microsoft Entra ID, Okta, Auth0 or OIDC.</li><li>Feature modules: switch on only what the town uses.</li><li>Email and text-message providers of the town's choice.</li></ul></div><div class="fx-group"><h3>Records and security</h3><ul><li>The clerk sets records retention; legal holds override it.</li><li>Every staff and administrator action is in a tamper-evident, hash-chained audit log.</li><li>Resident contact details are encrypted with a key the town controls.</li><li>Passwords and keys can be kept in the town's own key vault.</li></ul></div><div class="fx-group"><h3>Integrations and operations</h3><ul><li>Open311 GeoReport v2 API, with keys the town issues.</li><li>Connectors for Accela, Esri ArcGIS, Tyler, Open311 or any REST system.</li><li>Signed releases: a second administrator approves each update, with rollback.</li><li>Encrypted backups and a system health page.</li></ul></div><div class="fx-group"><h3>Research Lab</h3><ul><li>An optional module for analysts and universities.</li><li>Six research packs an admin turns on one at a time.</li><li>CSV and GeoJSON exports that leave out free text and contact details.</li></ul></div></div>
+      <div class="rl-panel" role="tabpanel" id="rl-research" aria-labelledby="rl-tab-research">
+        <div class="rl-text">
+          <h3 class="rl-outcome">Study service equity without seeing who reported.</h3>
+          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/research.webp" data-w="1800" data-h="1125" data-focus="7,31,86,58" data-alt="A research data pack listing census and vulnerability fields."><button type="button" class="rl-step-btn"><span class="rl-step-h">Data for real questions.</span><span class="rl-step-d">Packs for equity, environment, response friction and AI accuracy. An admin turns each one on.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/research-2.webp" data-w="1800" data-h="1125" data-focus="7,60,86,25" data-alt="A query builder with a privacy mode set to fuzzed locations."><button type="button" class="rl-step-btn"><span class="rl-step-h">Exports without personal details.</span><span class="rl-step-d">CSV and GeoJSON leave out free text and contact details. Locations are fuzzed by default.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
+        </div>
+        <figure class="rl-shot"><div class="rl-stage"><img src="/product/research.webp" width="1800" height="1125" loading="lazy" alt="A research data pack listing census and vulnerability fields." /><span class="rl-ring" aria-hidden="true" style="left:7%;top:31%;width:86%;height:58%"></span></div></figure>
+      </div>
+      <p class="rl-more"><a href="/features">Everything in the current release <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -2716,52 +2740,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="div-line" />
-
-  <!-- ── RESEARCH ── -->
-  <section class="research-section">
-    <div class="container">
-      <div class="reveal">
-        <h2 class="section-h2 rf-h2">A research lab for analysts and universities.</h2>
-        <p class="section-sub" style="margin-top:.6rem">A privacy-preserving analytics layer with PII redaction, address
-          anonymization, and location fuzzing — designed for external researchers studying municipal equity and
-          infrastructure.</p>
-      </div>
-      <div class="research-grid">
-        <div class="pack-card reveal">
-          <div class="pack-dot" style="background:#a855f7"></div>
-          <div class="pack-title">Social Equity Pack</div>
-          <div class="pack-sub">Census tract integration, Social Vulnerability Index, housing tenure, income quintile —
-            for sociologists.</div>
-        </div>
-        <div class="pack-card reveal">
-          <div class="pack-dot" style="background:#3b82f6"></div>
-          <div class="pack-title">Environmental Pack</div>
-          <div class="pack-sub">Real historical weather data, asset age, precipitation — for urban planners studying
-            freeze-thaw cycles.</div>
-        </div>
-        <div class="pack-card reveal">
-          <div class="pack-dot" style="background:#ec4899"></div>
-          <div class="pack-title">Sentiment &amp; Trust Pack</div>
-          <div class="pack-sub">NLP sentiment scores, repeat report detection, frustration indicators — for political
-            scientists.</div>
-        </div>
-        <div class="pack-card reveal">
-          <div class="pack-dot" style="background:#f59e0b"></div>
-          <div class="pack-title">Bureaucratic Friction Pack</div>
-          <div class="pack-sub">Triage time, reassignment count, business hours to resolve — for public administration
-            researchers.</div>
-        </div>
-        <div class="pack-card reveal">
-          <div class="pack-dot" style="background:#22d3a5"></div>
-          <div class="pack-title">AI/ML Research Pack</div>
-          <div class="pack-sub">AI vs manual priority diff, flagging accuracy, classification data — for data scientists
-            studying human-AI alignment.</div>
         </div>
       </div>
     </div>
@@ -2949,6 +2927,7 @@
           <img src="pinpoint311_logo_dark_transparent.png" alt="Pinpoint 311" style="height:24px;width:auto">
         </a>
         <div class="footer-right">
+          <a class="footer-link" href="/features">Features</a>
           <a class="footer-link" href="https://github.com/Pinpoint-311/Pinpoint-311" target="_blank">GitHub</a>
           <a class="footer-link" href="get-started.html#setup-guide">Docs</a>
           <a class="footer-link" href="https://github.com/Pinpoint-311/Pinpoint-311/blob/main/LICENSE"
@@ -3081,6 +3060,55 @@
         track.style.transform = `translateY(-${i * 1.6}em)`;
         if (i === n) setTimeout(() => { track.style.transition = 'none'; track.style.transform = 'translateY(0)'; i = 0; }, 520);
       }, 2400);
+    })();
+
+    // ── ROLES WALKTHROUGH: tabs, steps, auto-advance while on screen ──
+    (function () {
+      const root = document.querySelector('.rf-roles'); if (!root) return;
+      const tabs = [...root.querySelectorAll('.rl-tab')], panels = [...root.querySelectorAll('.rl-panel')];
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const STEP_MS = 5200; let timer = null, start = 0, paused = false, visible = false, raf = null;
+      if (!still) root.classList.add('rl-roles-auto');
+      const cur = () => panels.find((p) => !p.hidden);
+      function show(panel, i) {
+        const steps = [...panel.querySelectorAll('.rl-step')]; i = (i + steps.length) % steps.length;
+        steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
+        const st = steps[i], stage = panel.querySelector('.rl-stage'), ring = stage.querySelector('.rl-ring');
+        const [x, y, w, h] = st.dataset.focus.split(',').map(Number);
+        let img = stage.querySelector('img');
+        const src = st.dataset.img;
+        const place = () => { ring.style.left = x + '%'; ring.style.top = y + '%'; ring.style.width = w + '%'; ring.style.height = h + '%';
+          if (!still) { img.style.transformOrigin = (x + w / 2) + '% ' + (y + h / 2) + '%'; img.style.transform = 'scale(1.05)'; } };
+        if (!img.src.endsWith(src)) {
+          const next = new Image(); next.src = src; next.alt = st.dataset.alt; next.width = +st.dataset.w; next.height = +st.dataset.h; next.className = 'out';
+          const swap = () => { stage.insertBefore(next, ring); const old = img; img = next; requestAnimationFrame(() => { next.classList.remove('out'); old.classList.add('out'); place(); setTimeout(() => old.remove(), 400); }); };
+          next.decode ? next.decode().then(swap, swap) : (next.onload = swap);
+          img.style.transform = 'scale(1)';
+        } else { img.style.transform = 'scale(1)'; requestAnimationFrame(place); }
+        panel.dataset.i = i; restart();
+      }
+      function tick() {
+        const p = cur(); if (!p) return; const bar = p.querySelector('.rl-step.is-on .rl-bar span');
+        if (paused || !visible) { start = performance.now() - (bar ? parseFloat(bar.style.height || 0) / 100 * STEP_MS : 0); raf = requestAnimationFrame(tick); return; }
+        const t = (performance.now() - start) / STEP_MS; if (bar) bar.style.height = Math.min(100, t * 100) + '%';
+        if (t >= 1) { const steps = p.querySelectorAll('.rl-step'); const i = +p.dataset.i;
+          if (i + 1 < steps.length) show(p, i + 1); else { const ti = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'); select((ti + 1) % tabs.length, false); } return; }
+        raf = requestAnimationFrame(tick);
+      }
+      function restart() { root.querySelectorAll('.rl-bar span').forEach((b) => (b.style.height = '0')); if (still) return; cancelAnimationFrame(raf); start = performance.now(); raf = requestAnimationFrame(tick); }
+      function select(n, focus) {
+        tabs.forEach((t, k) => { const on = k === n; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
+        if (focus) tabs[n].focus(); show(panels[n], 0);
+      }
+      tabs.forEach((t, k) => {
+        t.addEventListener('click', () => select(k, false));
+        t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); select((k + d + tabs.length) % tabs.length, true); } });
+      });
+      panels.forEach((p) => p.querySelectorAll('.rl-step-btn').forEach((b, i) => b.addEventListener('click', () => { show(p, i); })));
+      root.addEventListener('mouseenter', () => (paused = true)); root.addEventListener('mouseleave', () => (paused = false));
+      root.addEventListener('focusin', () => (paused = true)); root.addEventListener('focusout', () => (paused = false));
+      new IntersectionObserver((es) => es.forEach((e) => (visible = e.isIntersecting)), { threshold: .35 }).observe(root);
+      select(0, false);
     })();
 
     // ── SCROLL REVEAL ──
