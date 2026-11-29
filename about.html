@@ -900,18 +900,10 @@
             }
         }
     </style>
+<style>:root{--banner-height:0px} .value-emoji,.glow,.mission-icon{display:none}</style>
 </head>
 
 <body>
-
-    <!-- TOP ANNOUNCEMENT (NJMMA) -->
-    <div class="top-announcement">
-        <span class="announcement-tag">NJMMA 2026</span>
-        <span class="announcement-text">
-            <span class="announcement-full">Heading to the <strong>NJMMA Fall Conference</strong> this Thursday &amp; Friday, Sept 17–18 at the Oyster Point Hotel, Red Bank &bull; Introduced by the <strong>NJ Dept. of Community Affairs</strong> &bull; <a href="/njmmaform" style="color:#c7d2fe;text-decoration:underline;font-weight:600;">Register Interest →</a></span>
-            <span class="announcement-mobile">At <strong>NJMMA 2026</strong> Sept 17–18 &bull; <a href="/njmmaform" style="color:#c7d2fe;text-decoration:underline;font-weight:600;">Interest Form →</a></span>
-        </span>
-    </div>
 
     <!-- NAV -->
     <nav>
@@ -920,17 +912,14 @@
         </a>
         <ul class="nav-links" id="navLinks">
             <li><a href="/#features" onclick="closeMenu()">Features</a></li>
-            <li><a href="/#compare" onclick="closeMenu()">Compare</a></li>
             <li><a href="/#cost" onclick="closeMenu()">Pricing</a></li>
-            <li><a href="/#tech" onclick="closeMenu()">Tech</a></li>
+            <li><a href="/#security" onclick="closeMenu()">Security</a></li>
             <li><a href="/about" onclick="closeMenu()" style="color:var(--white)">About</a></li>
-            <li><a href="/njmmaform" onclick="closeMenu()" style="color:#a5b4fc;font-weight:600;">NJMMA Form</a></li>
-            <li><a href="https://github.com/Pinpoint-311/Pinpoint-311" target="_blank" onclick="closeMenu()">GitHub</a>
-            </li>
+            <li><a href="https://github.com/Pinpoint-311/Pinpoint-311" target="_blank" rel="noopener" onclick="closeMenu()">GitHub</a></li>
         </ul>
         <div style="display:flex;align-items:center;gap:.75rem">
-            <button class="nav-btn" onclick="window.location.href='/get-started'">Get Started Free</button>
-            <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <button class="nav-btn" onclick="window.location.href='/get-started'">Get started</button>
+            <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -942,7 +931,7 @@
         <div class="container">
             <div class="reveal">
                 <div class="section-label">About Pinpoint 311</div>
-                <h1>Built for communities.<br /><em>Not for profit.</em></h1>
+                <h1>Built for communities, not for profit.</h1>
                 <p>Pinpoint 311 is a free, open-source municipal reporting platform created because every community —
                     regardless of budget — deserves modern infrastructure tools.</p>
             </div>
@@ -956,7 +945,7 @@
         <div class="container">
             <div class="reveal">
                 <div class="sh-label">Our Mission</div>
-                <div class="sh-title">Give every municipality <em>world-class</em><br />tools at zero cost.</div>
+                <div class="sh-title">Good 311 software for every town, at no license cost.</div>
                 <div class="sh-sub">Too many towns are stuck choosing between expensive SaaS platforms and
                     phone-and-email chaos. We believe there's a better way.</div>
             </div>
@@ -981,7 +970,7 @@
                     <div class="mission-icon"
                         style="background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#f59e0b">AI
                     </div>
-                    <h3>AI that empowers staff</h3>
+                    <h3>AI that staff control</h3>
                     <p>Pluggable AI-assisted triage (Gemini, OpenAI, Anthropic), photo analysis, and conversational analytics — but every AI action
                         requires human approval. No automation without accountability.</p>
                 </div>
@@ -990,8 +979,7 @@
                         style="background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.25);color:#ec4899">EQ
                     </div>
                     <h3>Equity by default</h3>
-                    <p>Built-in research tools with Census integration, Social Vulnerability Index, and 60+
-                        privacy-preserved fields — so researchers can study and improve municipal equity.</p>
+                    <p>An optional research lab with Census and Social Vulnerability Index context and exports that leave out free text and contact details — so researchers can study and improve municipal equity.</p>
                 </div>
             </div>
         </div>
@@ -1004,7 +992,7 @@
         <div class="container">
             <div class="reveal">
                 <div class="sh-label">Founder</div>
-                <div class="sh-title">Meet the person behind <em>Pinpoint 311.</em></div>
+                <div class="sh-title">Who builds Pinpoint 311</div>
             </div>
             <div class="founder-card reveal">
             <div class="founder-avatar">
@@ -1053,7 +1041,7 @@
         <div class="container">
             <div class="reveal">
                 <div class="sh-label">Nonprofit Status</div>
-                <div class="sh-title">Fiscally sponsored by <em>Hack Club.</em></div>
+                <div class="sh-title">Fiscally sponsored by Hack Club</div>
                 <div class="sh-sub">Pinpoint 311 operates as a fiscally sponsored project under Hack Club, a 501(c)(3)
                     nonprofit organization.</div>
             </div>
@@ -1113,7 +1101,7 @@
         <div class="container">
             <div class="reveal">
                 <div class="sh-label">Our Values</div>
-                <div class="sh-title">What we believe <em>matters.</em></div>
+                <div class="sh-title">What we believe</div>
             </div>
             <div class="values-grid">
                 <div class="value-card reveal">
@@ -1124,8 +1112,8 @@
                 </div>
                 <div class="value-card reveal">
                     <div class="value-emoji">🏛️</div>
-                    <h3>Government-Grade Trust</h3>
-                    <p>Pluggable SSO (Auth0, Okta, Azure AD), AES-256 KMS encryption, immutable audit logs, WCAG 2.1 AA compliance. No shortcuts.</p>
+                    <h3>Trust you can check</h3>
+                    <p>Sign-in through your identity provider (Auth0, Okta, Microsoft Entra ID), encryption with keys you control, a tamper-evident audit log, and accessibility built toward WCAG 2.1 AA.</p>
                 </div>
                 <div class="value-card reveal">
                     <div class="value-emoji">🤝</div>
@@ -1136,7 +1124,7 @@
                 <div class="value-card reveal">
                     <div class="value-emoji">🌍</div>
                     <h3>Universal Access</h3>
-                    <p>109 languages. No login required. No paywalls. Every community gets the same features, regardless
+                    <p>More than 100 languages with translation turned on. No login required. No paywalls. Every community gets the same features, regardless
                         of size or budget.</p>
                 </div>
                 <div class="value-card reveal">
@@ -1161,7 +1149,7 @@
     <section class="cta-section">
         <div class="container">
             <div class="reveal">
-                <h2>Ready to bring <em>Pinpoint 311</em><br />to your community?</h2>
+                <h2>Ready to try Pinpoint 311 in your town?</h2>
                 <p>Deploy in minutes on your existing server. No vendor, no lock-in, no license fee — ever.</p>
                 <div class="cta-actions">
                     <button class="btn-primary" onclick="window.location.href='/get-started'">Get Started Free

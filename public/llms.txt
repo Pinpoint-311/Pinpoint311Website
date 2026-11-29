@@ -1,83 +1,75 @@
 # Pinpoint 311
 
-> Free, open-source 311 municipal reporting platform for local governments. $0 software license cost — replaces costly commercial municipal contracts ($15,000–50,000+/year). Featured at the New Jersey Municipal Management Association (NJMMA) Fall Conference (September 17–18, 2026, Oyster Point Hotel in Red Bank, NJ), introduced by the NJ Department of Community Affairs.
+> Free, open-source (MIT) 311 service-request software for municipalities. The town runs it on its own server and owns the data. Pinpoint 311 is software only.
 
 ## Summary
 
-Pinpoint 311 is a production-ready, self-hosted 311 system that lets residents report infrastructure issues (potholes, streetlights, graffiti, water main breaks, etc.) and gives municipal staff decision-support tools to analyze, prioritize, and resolve them. It is 100% free, open-source (MIT license), and runs on any standard Linux server or cloud VPS with Docker.
+Residents report non-emergency problems (a pothole, a broken streetlight, a missed trash pickup) from a phone or computer without creating an account. Staff triage, route and close those reports from one dashboard. Administrators configure the system from a browser. Optional cloud services such as AI, translation and text messages are switched on in the Admin Console and billed by their providers; the platform keeps working when any of them is off.
 
-## Why Pinpoint 311 vs Commercial Platforms
+## Residents
 
-| Feature / Model | Commercial 311 Platforms | Pinpoint 311 |
-|---|---|---|
-| Annual license fee | $15,000–50,000+/year | **$0 (free, MIT license)** |
-| Data ownership | Vendor-owned / cloud silo | **Town-owned, self-hosted** |
-| Source code | Proprietary | **100% Open Source (MIT)** |
-| Staff decision support | Expensive add-on or none | **Included (human-in-the-loop)** |
-| Vendor lock-in | High / proprietary schemas | **None (standard PostgreSQL)** |
-| Multi-language | Limited add-on | **109 languages** |
-| Direct hosting & API | Marked-up SaaS tier | **~$2–11/month direct to providers** |
-| Memory footprint | N/A (proprietary SaaS) | **~490 MB total idle stack** |
+- Report without an account: category, map pin or address, description, up to three photos.
+- A private tracking link with status, staff replies and history.
+- More than 100 languages with translation turned on.
+- A public map and list of what neighbors reported, without personal details. Some categories can be kept off the public map.
+- On layers the town shows them, residents can pick the exact asset (for example a streetlight).
 
-## Key Differentiators
+## Staff
 
-- **$0 software cost**: No subscription fees, no per-seat charges, no hidden costs. Only pay for server hosting (~$5–11/month) and optional Google Cloud API usage.
-- **Staff decision support**: AI summarizes submissions, identifies duplicates, and suggests priority scores (1-10) with spatial evidence. Staff must review and accept or edit all suggestions — AI never decides or closes tickets on its own.
-- **Self-hosted, privacy-first**: Runs on your own infrastructure. No telemetry. No phone-home. Full data sovereignty.
-- **501(c)(3) nonprofit**: Fiscally sponsored by Hack Club (EIN: 81-2908499). Mission-driven, not profit-driven.
-- **15-minute deployment**: Docker Compose setup with Caddy reverse proxy, automatic TLS, and prebuilt containers.
-- **Municipal boundary & corridor enforcement**: PostGIS checks against municipal boundaries and state DOT/county road centerlines to redirect non-jurisdiction requests before DPW queues.
-- **Pluggable GIS & mapping**: Support for Google Maps, Esri ArcGIS Online & Enterprise, Azure Maps, or Apple MapKit JS.
-- **Automated photo redaction**: Pre-submit blurring of human faces and license plates with held review queue.
-- **109 languages**: Real-time translation for resident reporting and outbound text/email notifications.
-- **Research suite**: 59 exportable privacy-preserved fields in CSV/GeoJSON format across 5 research packs with census integration for academic research and public records requests.
-- **Document retention & legal hold**: Clerk-configurable retention policies with distinct administrative legal hold safeguards.
-- **Safe version updates**: Admin-triggered VersionSwitcher updates with automated database snapshots and rollback protection.
-- **Security verified**: Automated SAST, CodeQL, and Trivy container scanning in CI/CD. Built toward WCAG 2.1 AA accessibility targets.
+- Queue scopes: Assigned to Me, My Departments, All Departments; list and map views.
+- Public replies to the resident, internal notes and @-tags.
+- Log phone and walk-in requests in the same queue.
+- Printable work orders with a map, a QR code and the history at that location.
+- Legal holds, hiding a report from public view, sending a report to another agency.
+- Triage context from the town's own data: nearby similar reports, critical sites, weather, parcel or zone.
+- Optional AI suggests a priority and a summary; staff accept or change it. Nothing is applied automatically.
+- Statistics: response times against each category's target, redirects, and a spatial bias check.
 
-## What Decision Support Does (Specifically)
+## Administrators
 
-The AI does NOT route requests. Routing is rule-based (department assignment, road-based rules configured by admin). Decision support provides:
+- Branding, users and roles (admin, staff, researcher), departments, categories and routing.
+- Road-based routing sends county and state roads to the right agency.
+- Map providers: Google Maps, Esri ArcGIS, Azure Maps or Apple MapKit. Map layers from a file or an ArcGIS link.
+- Staff sign-in through the town's identity provider: Microsoft Entra ID, Okta, Auth0 or generic OIDC.
+- Email and text-message providers of the town's choice.
 
-- **Priority scoring**: 1-10 urgency score with justification, factoring in weather, time of day, infrastructure proximity, and historical patterns
-- **Qualitative analysis**: Root cause assessment, systemic impact evaluation
-- **Photo assessment**: Analyzes uploaded images for physical scale and blocking severity
-- **Duplicate detection**: Text similarity matching against nearby open reports using PostGIS spatial queries
-- **Safety flagging**: Detects inappropriate content, malicious intent, obscene language
-- **Historical context**: Chronic recurrence patterns, past resolution quality at the same address
-- **Spatial context**: Proximity to schools, hospitals, fire stations (within 50m via PostGIS + OpenStreetMap fallback)
-- **Response time recommendation**: immediate, 24h, 48h, 1 week, or scheduled
+## Records, privacy and security
 
-## Architecture
+- Photo screening: faces and license plates blurred before a photo is stored, when screening is on; location data removed from every photo.
+- Explicit text and images refused; milder language flagged for staff.
+- Records retention set by the clerk; legal holds override it.
+- Tamper-evident, hash-chained audit log of staff and administrator actions.
+- Resident contact details encrypted with a key the town controls (cloud KMS or a key on the server). Secrets can be kept in the town's key vault.
+- Signed releases: a second administrator approves each update, with rollback. Encrypted backups.
+- Built toward WCAG 2.1 AA, with automated accessibility checks in CI.
 
-- **Backend**: Python FastAPI (Python 3.11), PostgreSQL 16 + PostGIS, Celery worker, Alembic migrations
-- **Frontend**: React 18 + TypeScript + Tailwind CSS, Vite build, Nginx static serving
-- **AI**: Pluggable: Google Vertex AI (Gemini), OpenAI, Anthropic, or offline/local models
-- **Maps**: Pluggable: Google Maps API, Esri ArcGIS Online/Enterprise, Azure Maps, Apple MapKit JS
-- **Auth**: Pluggable: Auth0, Microsoft Entra ID (Azure AD), Okta, or generic OIDC (with MFA + passkeys)
-- **PII Encryption / KMS**: Pluggable: AWS KMS, Google Cloud KMS, Azure Key Vault, or local AES-256-GCM
-- **Deployment**: Docker Compose with Caddy reverse proxy (auto-SSL)
-- **Memory Footprint**: ~490 MB total idle stack (Celery ~185 MB, Backend ~150 MB, PostgreSQL ~120 MB, Caddy ~32 MB, Redis ~5 MB, Frontend ~3 MB)
-- **Email & SMS**: Any SMTP provider (Gmail, SendGrid, etc.) and Twilio (optional)
+## Integrations
 
-## Who It's For
+- Open311 GeoReport v2 API with keys the town issues.
+- Connectors for Accela, Esri ArcGIS, Tyler, Open311 and generic REST.
 
-- **Residents**: Submit issues in 60 seconds, no account required, track status via email/SMS
-- **Municipal staff**: AI-assisted triage, priority scoring, internal comments, audit trail, department assignment
-- **Administrators**: White-label branding, service category management, routing rules, pluggable provider configuration (Maps, AI, SSO, KMS) — all via web UI
-- **Researchers**: Export anonymized data with 60+ fields, census integration, Open311 v2 API
+## Research Lab (optional)
+
+- Aggregate analytics for users with the researcher role.
+- Six research packs an admin turns on one at a time.
+- CSV and GeoJSON exports that leave out free text and contact details.
+
+## Running it
+
+- A Linux host with Docker and the Compose plugin; 2 vCPUs and 4 GB of RAM recommended.
+- Stack: React 18 and Vite, FastAPI (Python), PostgreSQL with PostGIS, Redis and Celery, Caddy with automatic HTTPS.
+- Costs: the software is free. Optional services are billed by their providers; the project's cost guide estimates about $2 a month for a small town that already has a server.
 
 ## Links
 
-- **Homepage**: https://pinpoint311.org
-- **GitHub**: https://github.com/Pinpoint-311/Pinpoint-311
-- **Setup Guide**: https://pinpoint311.org/get-started.html
-- **Live Demo**: https://demo.pinpoint311.org
-- **About**: https://pinpoint311.org/about.html
+- Homepage: https://pinpoint311.org
+- GitHub: https://github.com/Pinpoint-311/Pinpoint-311
+- Setup guide: https://pinpoint311.org/get-started
+- Live demo: https://pinpoint311.org/demo-launcher
+- About: https://pinpoint311.org/about
 
 ## Organization
 
-- **Created by**: Parth Gupta
-- **License**: MIT (no vendor lock-in, ever)
-- **Nonprofit**: 501(c)(3) via Hack Club (EIN: 81-2908499)
-- **Website**: https://pinpoint311.org
+- Created by Parth Gupta.
+- License: MIT.
+- Fiscally sponsored by Hack Club, a 501(c)(3) nonprofit (EIN: 81-2908499).
