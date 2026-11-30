@@ -37,6 +37,7 @@ Residents report non-emergency problems (a pothole, a broken streetlight, a miss
 
 - Photo screening: faces and license plates blurred before a photo is stored, when screening is on; location data removed from every photo.
 - Explicit text and images refused; milder language flagged for staff.
+- Submitted AI-generated or AI-altered photos are flagged for staff.
 - Records retention set by the clerk; legal holds override it.
 - Tamper-evident, hash-chained audit log of staff and administrator actions.
 - Resident contact details encrypted with a key the town controls (cloud KMS or a key on the server). Secrets can be kept in the town's key vault.
