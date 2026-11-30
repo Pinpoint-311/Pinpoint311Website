@@ -28,7 +28,7 @@ Residents report non-emergency problems (a pothole, a broken streetlight, a miss
 ## Administrators
 
 - Branding, users and roles (admin, staff, researcher), departments, categories and routing.
-- Road-based routing sends county and state roads to the right agency.
+- Road-based routing blocks reports on county and state roads and shows the resident who to contact.
 - Map providers: Google Maps, Esri ArcGIS, Azure Maps or Apple MapKit. Map layers from a file or an ArcGIS link.
 - Staff sign-in through the town's identity provider: Microsoft Entra ID, Okta, Auth0 or generic OIDC.
 - Email and text-message providers of the town's choice.

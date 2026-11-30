@@ -10,7 +10,6 @@ export default defineConfig({
                 getstarted: resolve(__dirname, 'get-started.html'),
                 about: resolve(__dirname, 'about.html'),
                 demolauncher: resolve(__dirname, 'demo-launcher.html'),
-                features: resolve(__dirname, 'features.html'),
             },
         },
     },

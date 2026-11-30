@@ -16,6 +16,11 @@
             "source": "/njmmaform",
             "destination": "/",
             "permanent": false
+        },
+        {
+            "source": "/features",
+            "destination": "/#release",
+            "permanent": false
         }
     ]
 }
