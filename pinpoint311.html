@@ -27,7 +27,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Pinpoint 311 — Free 311 Software for Municipalities" />
-  <meta name="twitter:description" content="Free, open-source 311 software that a town runs on its own server. MIT licensed, no license fees." />
+  <meta name="twitter:description" content="Free, open-source 311 software that a town runs on its own server or through its county or region. MIT licensed, no license fees." />
   <meta name="twitter:image" content="https://pinpoint311.org/og-image.png" />
 
   <!-- AI / LLM Discovery -->
@@ -2610,7 +2610,7 @@
       .fx-grid, .rf-sec-grid, .rf-stack { grid-template-columns:1fr }
       .rf-stack > div:nth-child(odd) { border-right:none }
       .rf-stack > div:nth-last-child(2) { border-bottom:1px solid var(--border) }
-      .rf-proof { flex-direction:column; gap:.3rem }
+      .rf-proof { flex-direction:row; justify-content:center; gap:.4rem 1.1rem; font-size:.8rem; max-width:22rem }
       .rf-proof li + li::before { display:none }
       .rf-facts dt { font-size:1.15rem; white-space:nowrap }
       .rf-table { font-size:.85rem }
@@ -2677,11 +2677,11 @@
       <a class="rf-textlink" href="https://github.com/Pinpoint-311/Pinpoint-311" target="_blank" rel="noopener">View on GitHub <svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
     <ul class="rf-proof">
-      <li>MIT licensed</li><li>Runs on your server</li><li>Open311 GeoReport v2 API</li><li>Fiscally sponsored by Hack Club, a 501(c)(3)</li>
+      <li>MIT licensed</li><li>Self-hosted or regionally hosted</li><li>Open311 GeoReport v2 API</li><li>Fiscally sponsored by Hack Club, a 501(c)(3)</li>
     </ul>
     <figure class="rf-shot rf-shot-hero">
       <div class="rf-shot-bar"><span></span><span></span><span></span><div class="rf-shot-url">311.yourtown.gov</div></div>
-      <img src="/product/resident-home.webp" width="1600" height="1000" alt="The resident portal: a search box and a grid of request categories such as Pothole or road damage, Missed trash pickup and Streetlight out." />
+      <picture><source media="(max-width: 600px)" srcset="/product/resident-home-phone.webp" width="780" height="1220" /><img src="/product/resident-home.webp" width="1600" height="1000" alt="The resident portal: a search box and a grid of request categories such as Pothole or road damage, Missed trash pickup and Streetlight out." /></picture>
     </figure>
     <dl class="rf-facts">
       <div><dt>$0</dt><dd>License fee, for every feature</dd></div>
