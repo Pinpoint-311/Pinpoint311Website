@@ -4,11 +4,11 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Try Live Demo — Pinpoint 311</title>
-<meta name="description" content="Try the Pinpoint 311 live demo — no signup required. Explore the full citizen portal, staff dashboard, and admin console."/>
+<meta name="description" content="Try the resident side of Pinpoint 311: report a problem, follow it on the tracker and browse the community map. No signup."/>
 <link rel="canonical" href="https://pinpoint311.org/demo-launcher" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Try Live Demo — Pinpoint 311" />
-<meta property="og:description" content="Try the Pinpoint 311 live demo — no signup required. Explore the full citizen portal, staff dashboard, and admin console." />
+<meta property="og:description" content="Try the resident side of Pinpoint 311: report a problem, follow it on the tracker and browse the community map. No signup." />
 <meta property="og:url" content="https://pinpoint311.org/demo-launcher" />
 <meta property="og:site_name" content="Pinpoint 311" />
 <link rel="icon" href="/public/favicon.ico" type="image/x-icon"/>
@@ -140,7 +140,7 @@ body::before{
   background:var(--green);
 }
 .card-header h1{
-  font-size:1.85rem;font-weight:300;
+  font-size:1.85rem;font-weight:600;
   letter-spacing:-.03em;line-height:1.15;
   margin-bottom:.55rem;
 }
@@ -256,7 +256,7 @@ body::before{
     <!-- Nav -->
     <div class="card-nav">
       <a class="logo" href="/">
-        <img src="https://www.pinpoint311.org/pinpoint311_logo_dark_transparent.png" alt="Pinpoint 311" style="height:28px;width:auto;display:block;"/>
+        <img src="pinpoint311_logo_dark_transparent.png" alt="Pinpoint 311" style="height:28px;width:auto;display:block;"/>
       </a>
       <a class="back-link" href="/">← Back to site</a>
     </div>
@@ -264,34 +264,33 @@ body::before{
     <!-- Header -->
     <div class="card-header">
       <div class="pill"><div class="pill-dot"></div>Live demo</div>
-      <h1>See Pinpoint 311<br/><em>in action.</em></h1>
-      <p>A fully functional instance pre-seeded with sample requests. Submit your own and watch it move through the real pipeline. No signup, no account.</p>
+      <h1>Try the <em>resident portal.</em></h1>
+      <p>A working Pinpoint 311 site with sample requests. Report something, then follow it on the tracker. No account needed.</p>
     </div>
 
     <!-- Features -->
     <div class="features">
       <div class="feature">
-        <div class="feature-label">Resident</div>
-        <div class="feature-title">Citizen Portal</div>
-        <div class="feature-desc">Submit requests with AI categorization and live status tracking</div>
+        <div class="feature-label">Report</div>
+        <div class="feature-title">File a request</div>
+        <div class="feature-desc">Pick a category, drop a pin or type an address, add a photo.</div>
       </div>
       <div class="feature">
-        <div class="feature-label">Staff</div>
-        <div class="feature-title">Staff Dashboard</div>
-        <div class="feature-desc">Request queue, geospatial map, and workload analytics</div>
+        <div class="feature-label">Track</div>
+        <div class="feature-title">Follow it</div>
+        <div class="feature-desc">Each request gets a tracking page with its status and history.</div>
       </div>
       <div class="feature">
-        <div class="feature-label">Admin</div>
-        <div class="feature-title">Admin Console</div>
-        <div class="feature-desc">Full settings and config panel — view-only in demo</div>
+        <div class="feature-label">Browse</div>
+        <div class="feature-title">Community map</div>
+        <div class="feature-desc">See what others have reported nearby, without personal details.</div>
       </div>
       <div class="feature">
-        <div class="feature-label">Data</div>
-        <div class="feature-title">Resets Daily</div>
-        <div class="feature-desc">Anything you submit is wiped every 24 hours</div>
+        <div class="feature-label">Staff side</div>
+        <div class="feature-title">Not open here</div>
+        <div class="feature-desc">Staff sign in through the town’s own accounts, so the dashboard isn’t public.</div>
       </div>
     </div>
-
     <div class="divider"></div>
 
     <!-- CTA -->
@@ -299,23 +298,16 @@ body::before{
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"/>
       </svg>
-      Launch Live Demo
+      Open the resident portal
     </a>
 
-    <!-- Staff login tip -->
-    <div style="display:flex;align-items:center;gap:.55rem;margin-top:1rem;padding:.7rem 1rem;background:var(--purple-dim);border:1px solid var(--purple-border);border-radius:9px">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
-      <span style="font-size:.78rem;color:var(--purple-light);line-height:1.45">Click <strong style="color:var(--white)">Staff Login</strong> in the top-right corner to explore the staff dashboard &amp; admin console.</span>
-    </div>
-
+    <!-- Staff side -->
+    <p style="margin-top:1rem;font-size:.82rem;color:var(--muted);line-height:1.55;text-align:center">To see the staff dashboard and admin console, <a href="mailto:team@pinpoint311.org" style="color:var(--purple-light)">ask for a walkthrough</a> or <a href="/get-started" style="color:var(--purple-light)">set up your own copy</a>.</p>
   </div>
-
   <!-- Footer -->
   <div class="card-footer">
     <div class="footer-icon">ℹ</div>
-    <div class="footer-text">
-      <strong>Pre-seeded with sample requests.</strong> Submit your own and watch it move through the full pipeline — AI triage, priority scoring, staff queue, and status updates. Admin settings are view-only. Data resets every 24 hours.
-    </div>
+    <div class="footer-text"><strong>This demo is shared.</strong> What you submit shows on its public tracker and map, so leave out names, phone numbers and other personal details.</div>
   </div>
 </div>
 

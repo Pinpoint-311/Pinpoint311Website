@@ -781,6 +781,20 @@
       /* backdrop: deep ink-indigo with a quiet dot grid (bg-grid.js) */
     body { background:#16143a radial-gradient(1200px 700px at 50% -10%, rgba(99,102,241,.22), transparent 70%) no-repeat }
     .bg-grid { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none }
+      /* shared footer */
+    footer.pf { border-top:1px solid var(--border2); padding:3.5rem 0 2rem; margin:0; background:none }
+    .pf-wrap { max-width:1100px; margin:0 auto; padding:0 1.5rem }
+    .pf-top { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:3rem; align-items:start }
+    .pf-brand p { margin-top:1rem; color:rgba(255,255,255,.65); font-size:.9rem; line-height:1.6; max-width:34ch }
+    .pf-cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem }
+    .pf-cols h2 { font-size:.8rem; font-weight:600; color:#fff; margin:0 0 .85rem; letter-spacing:0; font-family:inherit }
+    .pf-cols a { display:block; color:rgba(255,255,255,.65); text-decoration:none; font-size:.9rem; padding:.22rem 0; overflow-wrap:anywhere }
+    .pf-cols a:hover, .pf-bottom a:hover { color:#fff }
+    .pf-cols a:focus-visible, .pf-bottom a:focus-visible, .pf-brand a:focus-visible { outline:2px solid var(--purple-light); outline-offset:2px; border-radius:4px }
+    .pf-bottom { display:flex; justify-content:space-between; gap:1rem 2rem; flex-wrap:wrap; margin-top:2.75rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:.8rem; color:rgba(255,255,255,.5) }
+    .pf-bottom a { color:rgba(255,255,255,.7); text-decoration:none }
+    @media (max-width: 860px) { .pf-top { grid-template-columns:1fr; gap:2rem } }
+    @media (max-width: 520px) { .pf-cols { grid-template-columns:1fr 1fr; gap:1.5rem 1rem } .pf-cols > div:last-child { grid-column:1 / -1 } footer.pf { padding-top:2.75rem } }
   </style>
 </head>
 
@@ -838,7 +852,7 @@
           <div class="field-row">
             <div class="field" id="f-town">
               <label>Municipality name <span class="required">*</span></label>
-              <input type="text" id="townName" placeholder="e.g. West Windsor Township" autocomplete="off" />
+              <input type="text" id="townName" placeholder="e.g. Springfield Township" autocomplete="off" />
               <div class="field-error">Please enter your municipality name</div>
             </div>
             <div class="field" id="f-state">
@@ -919,7 +933,7 @@
 
           <div class="field" id="f-website">
             <label>Municipal website <span style="color:var(--muted);font-weight:400">(optional)</span></label>
-            <input type="text" id="townWebsite" placeholder="e.g. www.westwindsortwp.com" />
+            <input type="text" id="townWebsite" placeholder="e.g. www.yourtown.gov" />
             <div class="field-hint">Helps us understand your existing setup.</div>
           </div>
 
@@ -3472,6 +3486,25 @@ docker compose up --build -d</div>
     }
   </script>
   <script type="module" src="/src/analytics.js"></script>
+  <footer class="pf">
+    <div class="pf-wrap">
+      <div class="pf-top">
+        <div class="pf-brand">
+          <a href="/" aria-label="Pinpoint 311 home"><img src="pinpoint311_logo_dark_transparent.png" alt="Pinpoint 311" width="140" height="24" style="height:24px;width:auto"></a>
+          <p>Free, open-source 311 software. Towns run it on their own servers and keep their data.</p>
+        </div>
+        <div class="pf-cols" role="navigation" aria-label="Footer">
+          <div><h2>Product</h2><a href="/#features">What it changes</a><a href="/#location">Location and routing</a><a href="/#release">All features</a><a href="/#regional">Counties and shared services</a><a href="/#cost">Costs</a><a href="/#security">Security</a></div>
+          <div><h2>Get started</h2><a href="demo-launcher.html">Live demo</a><a href="get-started.html">Setup guide</a><a href="https://github.com/Pinpoint-311/Pinpoint-311" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Pinpoint-311/Pinpoint-311/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
+          <div><h2>Project</h2><a href="about.html">About</a><a href="mailto:team@pinpoint311.org">team@pinpoint311.org</a><a href="https://hcb.hackclub.com/pinpoint-311" target="_blank" rel="noopener">Public finances</a><a href="https://hcb.hackclub.com/donations/start/pinpoint-311" target="_blank" rel="noopener">Donate</a></div>
+        </div>
+      </div>
+      <div class="pf-bottom">
+        <span>© 2024–2026 Pinpoint 311 · MIT License</span>
+        <span>Fiscally sponsored by <a href="https://hackclub.com" target="_blank" rel="noopener">Hack Club</a>, a 501(c)(3) nonprofit · EIN 81-2908499</span>
+      </div>
+    </div>
+  </footer>
   <script src="bg-grid.js" defer></script>
 </body>
 

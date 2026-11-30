@@ -2482,6 +2482,15 @@
     .gx-lc-k { font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.45) } .gx-lc-t { font-size:.92rem; font-weight:500 } .gx-lc-s { font:11px ui-monospace,Menlo,monospace; color:rgba(255,255,255,.55) }
     .gx-lc-chips { display:flex; gap:.35rem; flex-wrap:wrap; margin:.45rem 0 } .gx-lc-chips span { font-size:10.5px; padding:.12rem .45rem; border-radius:6px } .gx-lc-chips .g { background:rgba(34,197,94,.15); color:#86efac; border:1px solid rgba(34,197,94,.3) } .gx-lc-chips .b { background:rgba(59,130,246,.15); color:#93c5fd; border:1px solid rgba(59,130,246,.3) }
     .gx-lc-kv { display:flex; gap:1rem; font-size:10.5px; color:rgba(255,255,255,.5) } .gx-lc-kv b { color:#fff; font-weight:500; margin-left:.2rem }
+    @media (max-width: 600px) {
+      .gx-card { padding:.75rem; border-radius:18px }
+      .gx-pop { left:46%; top:4%; width:52%; padding:5px 6px 6px; font-size:10.5px }
+      .gx-pop-h { font-size:11.5px } .gx-pop-r { font-size:9.5px; padding:2px 0 } .gx-pop-r span:last-child { white-space:nowrap }
+      .gx-pop-b { font-size:10px; padding:4px; white-space:nowrap }
+      .gx-res { min-height:12.6rem }
+      .gx-note { padding:.75rem .8rem } .gx-note-t { font-size:.88rem }
+      .gx-lc { padding:.7rem .75rem } .gx-lc-kv { gap:.6rem; flex-wrap:wrap }
+    }
     @media (prefers-reduced-motion: reduce) { .gx *, .gx *::before { transition:none !important; animation:none !important } }
     .loc-map { display:block; width:100%; height:auto; margin:0 0 .5rem; border-radius:12px; border:1px solid var(--border2) }
     .loc-k { font-size:.72rem; color:var(--muted); font-weight:600; margin-bottom:.15rem }
@@ -2498,6 +2507,36 @@
     .rl-scroll .rl-skip { display:inline-flex; gap:.4rem; align-items:center }
     .rl-scroll .rl-head { margin:0 0 2rem }
     .rf-h1 em, .section-h2 em, .rf-roles h2 em, .sh-title em, .about-hero h1 em, .cta-section h2 em, .rf-cta h2 em { font-family:'Lora',serif; font-style:italic; font-weight:600; color:#a5b4fc; letter-spacing:-0.01em }
+    .fx-group > summary { list-style:none; cursor:default }
+    .fx-group > summary::-webkit-details-marker { display:none }
+    .fx-group > summary h3 { pointer-events:none }
+    @media (max-width: 700px) {
+      .fx-grid { gap:0 !important }
+      .fx-group { border-bottom:1px solid var(--border2) }
+      .fx-group > summary { cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:.95rem 0 }
+      .fx-group > summary h3 { border:0 !important; margin:0 !important; padding:0 !important }
+      .fx-group > summary::after { content:''; width:9px; height:9px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(45deg); margin:-4px 4px 0 0; transition:transform .2s }
+      .fx-group[open] > summary::after { transform:rotate(-135deg); margin-top:4px }
+      .fx-group ul { padding-bottom:1rem }
+    }
+    /* regional callout */
+    .rg { position:relative; max-width:500px; width:100%; justify-self:center; padding:1.25rem; border-radius:20px; border:1px solid var(--border2); background:var(--navy-card) }
+    .rg-door, .rg-console { display:flex; gap:.75rem; align-items:center; padding:.9rem 1rem; border-radius:14px; background:rgba(99,102,241,.14); border:1px solid var(--purple-border) }
+    .rg-console { background:rgba(255,255,255,.04); border-color:var(--border2); margin-top:1rem }
+    .rg-door b, .rg-console b { display:block; font-size:.95rem } .rg-door span, .rg-console span:not(.rg-ic) { font-size:.8rem; color:var(--muted) }
+    .rg-ic { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:var(--purple-dim); color:var(--purple-light); flex-shrink:0 } .rg-ic svg { width:17px; height:17px }
+    .rg-ic-sm { background:rgba(255,255,255,.06); color:var(--muted) }
+    .rg-flow { position:relative; height:34px; margin:0 12.5% }
+    .rg-flow::before { content:''; position:absolute; left:50%; top:0; height:50%; border-left:1.5px dashed rgba(165,180,252,.45) }
+    .rg-flow::after { content:''; position:absolute; left:0; right:0; top:50%; height:50%; border:1.5px dashed rgba(165,180,252,.45); border-bottom:0; border-radius:8px 8px 0 0 }
+    .rg-dot { position:absolute; left:50%; top:0; width:9px; height:9px; margin:-4px 0 0 -4px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(34,211,165,.2); opacity:0 }
+    .rg-towns { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem }
+    .rg-t { padding:.7rem .6rem; border-radius:12px; border:1px solid var(--border2); background:rgba(255,255,255,.03); transition:border-color .3s, background .3s, transform .3s }
+    .rg-t b { display:block; font-size:.85rem } .rg-t span { display:block; font-size:.72rem; color:var(--purple-light); margin-top:.15rem } .rg-t small { display:block; font-size:.7rem; color:var(--muted); margin-top:.35rem; line-height:1.35 }
+    .rg-t-ext span { color:#fbbf24 } .rg-t-co span { color:#fca5a5 }
+    .rg-t.hit { border-color:rgba(34,211,165,.55); background:rgba(34,211,165,.08); transform:translateY(-2px) }
+    .rg-more { margin-top:1.25rem } .rg-more a { color:var(--purple-light); font-weight:600; text-decoration:none } .rg-more a:hover { text-decoration:underline }
+    @media (max-width: 600px) { .rg-towns { grid-template-columns:1fr 1fr } .rg-flow { margin:0 25% } }
     /* roles walkthrough */
     .rl-tabs { display:flex; gap:.35rem; margin:2.25rem 0 2.5rem; padding:.3rem; border:1px solid var(--border2); border-radius:12px; width:max-content; max-width:100%; overflow-x:auto; background:rgba(255,255,255,.02) }
     .rl-tab { appearance:none; border:0; background:transparent; color:var(--muted); font:inherit; font-size:.95rem; font-weight:600; padding:.6rem 1.1rem; border-radius:9px; cursor:pointer; white-space:nowrap }
@@ -2563,6 +2602,20 @@
       /* backdrop: deep ink-indigo with a quiet dot grid (bg-grid.js) */
     body { background:#16143a radial-gradient(1200px 700px at 50% -10%, rgba(99,102,241,.22), transparent 70%) no-repeat }
     .bg-grid { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none }
+      /* shared footer */
+    footer.pf { border-top:1px solid var(--border2); padding:3.5rem 0 2rem; margin:0; background:none }
+    .pf-wrap { max-width:1100px; margin:0 auto; padding:0 1.5rem }
+    .pf-top { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:3rem; align-items:start }
+    .pf-brand p { margin-top:1rem; color:rgba(255,255,255,.65); font-size:.9rem; line-height:1.6; max-width:34ch }
+    .pf-cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem }
+    .pf-cols h2 { font-size:.8rem; font-weight:600; color:#fff; margin:0 0 .85rem; letter-spacing:0; font-family:inherit }
+    .pf-cols a { display:block; color:rgba(255,255,255,.65); text-decoration:none; font-size:.9rem; padding:.22rem 0; overflow-wrap:anywhere }
+    .pf-cols a:hover, .pf-bottom a:hover { color:#fff }
+    .pf-cols a:focus-visible, .pf-bottom a:focus-visible, .pf-brand a:focus-visible { outline:2px solid var(--purple-light); outline-offset:2px; border-radius:4px }
+    .pf-bottom { display:flex; justify-content:space-between; gap:1rem 2rem; flex-wrap:wrap; margin-top:2.75rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:.8rem; color:rgba(255,255,255,.5) }
+    .pf-bottom a { color:rgba(255,255,255,.7); text-decoration:none }
+    @media (max-width: 860px) { .pf-top { grid-template-columns:1fr; gap:2rem } }
+    @media (max-width: 520px) { .pf-cols { grid-template-columns:1fr 1fr; gap:1.5rem 1rem } .pf-cols > div:last-child { grid-column:1 / -1 } footer.pf { padding-top:2.75rem } }
   </style>
 </head>
 
@@ -2896,6 +2949,46 @@
 
   <hr class="div-line" />
 
+  <!-- ── REGIONAL ── -->
+  <section class="ai-section rg-section" id="regional">
+    <div class="container">
+      <div class="ai-inner">
+        <div>
+          <div class="reveal">
+            <h2 class="section-h2 rf-h2">One front door for <em>the whole county.</em></h2>
+            <p class="section-sub" style="margin-top:.75rem">For counties and shared-service groups. Residents report from one site; each town keeps its own system.</p>
+          </div>
+          <div class="ai-list">
+            <div class="ai-item reveal"><div class="ai-num">1</div><div><div class="ai-item-title">Residents don’t pick the agency</div><div class="ai-item-desc">They describe the problem and drop a pin. The pin decides which town, county or state agency gets it.</div></div></div>
+            <div class="ai-item reveal"><div class="ai-num">2</div><div><div class="ai-item-title">Each town runs its own system</div><div class="ai-item-desc">Its own categories, routing rules, staff and data. Staff only see their own town’s requests.</div></div></div>
+            <div class="ai-item reveal"><div class="ai-num">3</div><div><div class="ai-item-title">Towns can keep what they use</div><div class="ai-item-desc">A town on another 311 system can stay on it; the front door hands its reports there.</div></div></div>
+            <div class="ai-item reveal"><div class="ai-num">4</div><div><div class="ai-item-title">One console for the host agency</div><div class="ai-item-desc">Add, suspend or retire a town, and see requests across towns. Hosted by the county or lead agency’s IT.</div></div></div>
+          </div>
+          <p class="rg-more reveal"><a href="mailto:team@pinpoint311.org?subject=Regional%20setup">Ask for a regional demo <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="rg reveal" aria-label="Diagram: one county front door sends each report to the right town or agency">
+          <div class="rg-door">
+            <span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><b>County front door</b><span>311.yourcounty.gov · one site for every town</span></div>
+          </div>
+          <div class="rg-flow" aria-hidden="true"><span class="rg-dot"></span></div>
+          <div class="rg-towns">
+            <div class="rg-t" data-i="0"><b>Town A</b><span>Pinpoint 311</span><small>Own categories, staff and data</small></div>
+            <div class="rg-t" data-i="1"><b>Town B</b><span>Pinpoint 311</span><small>Own routing rules</small></div>
+            <div class="rg-t rg-t-ext" data-i="2"><b>Town C</b><span>Its current system</span><small>Reports handed to it</small></div>
+            <div class="rg-t rg-t-co" data-i="3"><b>County roads</b><span>The county’s queue</span><small>Filed with the county, which is on the front door too</small></div>
+          </div>
+          <div class="rg-console">
+            <span class="rg-ic rg-ic-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+            <div><b>Host console</b><span>Add, suspend or retire towns · requests across towns</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div-line" />
+
   <!-- ── COST ── -->
   <section class="cost-section" id="cost">
     <div class="container">
@@ -3061,7 +3154,7 @@
     <div class="container">
       <h2 class="section-h2 rf-h2">Everything in the <em>current release.</em></h2>
       <p class="section-sub">Every item is in the software today and free to use. Services marked optional need an account with a provider.</p>
-      <div class="fx-grid"><div class="fx-group"><h3>Reporting</h3><ul><li>Report without an account: category, map pin or address, description, up to three photos.</li><li>A private tracking link with status, staff replies and history.</li><li>More than 100 languages with translation turned on.</li><li>Some categories can be kept off the public map, or not ask for a location at all.</li><li>A public map and list of what neighbors reported, without personal details.</li></ul></div><div class="fx-group"><h3>Photos and moderation</h3><ul><li>With photo screening on, faces and license plates are blurred before a photo is stored.</li><li>Location data is removed from every photo.</li><li>Explicit text and images are refused; milder language is flagged for staff.</li></ul></div><div class="fx-group"><h3>Staff queue</h3><ul><li>Assigned to Me, My Departments and All Departments, on a list or a map.</li><li>Public replies to the resident, internal notes and @-tags for colleagues.</li><li>Log phone and walk-in requests in the same queue.</li><li>Printable work orders with a map, a QR code and the history at that location.</li><li>Legal holds, hiding a report from public view, and sending it to another agency.</li></ul></div><div class="fx-group"><h3>Triage and AI</h3><ul><li>Context from the town's own data: nearby similar reports, critical sites, weather, parcel or zone.</li><li>AI suggests a priority and a summary. Staff accept or change it; nothing is applied automatically.</li><li>Statistics: response times against each category's target, redirects, and a spatial bias check.</li></ul></div><div class="fx-group"><h3>Maps and GIS</h3><ul><li>Google Maps, Esri ArcGIS, Azure Maps or Apple MapKit, with the town boundary.</li><li>Map layers for parcels, parks, zones and assets, imported from a file or an ArcGIS link.</li><li>Residents can pick the exact streetlight or hydrant on layers the town shows them.</li><li>Road-based routing blocks reports on county and state roads and shows the resident who to contact.</li></ul></div><div class="fx-group"><h3>Administration</h3><ul><li>Branding, users and roles, departments, categories and routing, set in the browser.</li><li>Sign-in through the town's identity provider: Microsoft Entra ID, Okta, Auth0 or OIDC.</li><li>Feature modules: switch on only what the town uses.</li><li>Email and text-message providers of the town's choice.</li></ul></div><div class="fx-group"><h3>Records and security</h3><ul><li>The clerk sets records retention; legal holds override it.</li><li>Every staff and administrator action is in a tamper-evident, hash-chained audit log.</li><li>Resident contact details are encrypted with a key the town controls.</li><li>Passwords and keys can be kept in the town's own key vault.</li></ul></div><div class="fx-group"><h3>Integrations and operations</h3><ul><li>Open311 GeoReport v2 API, with keys the town issues.</li><li>Connectors for Accela, Esri ArcGIS, Tyler, Open311 or any REST system.</li><li>Signed releases: a second administrator approves each update, with rollback.</li><li>Encrypted backups and a system health page.</li></ul></div><div class="fx-group"><h3>Research Lab</h3><ul><li>An optional module for analysts and universities.</li><li>Six research packs an admin turns on one at a time.</li><li>CSV and GeoJSON exports that leave out free text and contact details.</li></ul></div></div>
+      <div class="fx-grid"><details class="fx-group" open><summary><h3>Reporting</h3></summary><ul><li>Report without an account: category, map pin or address, description, up to three photos.</li><li>A private tracking link with status, staff replies and history.</li><li>More than 100 languages with translation turned on.</li><li>Some categories can be kept off the public map, or not ask for a location at all.</li><li>A public map and list of what neighbors reported, without personal details.</li></ul></details><details class="fx-group" open><summary><h3>Photos and moderation</h3></summary><ul><li>With photo screening on, faces and license plates are blurred before a photo is stored.</li><li>Location data is removed from every photo.</li><li>Explicit text and images are refused; milder language is flagged for staff.</li></ul></details><details class="fx-group" open><summary><h3>Staff queue</h3></summary><ul><li>Assigned to Me, My Departments and All Departments, on a list or a map.</li><li>Public replies to the resident, internal notes and @-tags for colleagues.</li><li>Log phone and walk-in requests in the same queue.</li><li>Printable work orders with a map, a QR code and the history at that location.</li><li>Legal holds, hiding a report from public view, and sending it to another agency.</li></ul></details><details class="fx-group" open><summary><h3>Triage and AI</h3></summary><ul><li>Context from the town's own data: nearby similar reports, critical sites, weather, parcel or zone.</li><li>AI suggests a priority and a summary. Staff accept or change it; nothing is applied automatically.</li><li>Statistics: response times against each category's target, redirects, and a spatial bias check.</li></ul></details><details class="fx-group" open><summary><h3>Maps and GIS</h3></summary><ul><li>Google Maps, Esri ArcGIS, Azure Maps or Apple MapKit, with the town boundary.</li><li>Map layers for parcels, parks, zones and assets, imported from a file or an ArcGIS link.</li><li>Residents can pick the exact streetlight or hydrant on layers the town shows them.</li><li>Road-based routing blocks reports on county and state roads and shows the resident who to contact.</li></ul></details><details class="fx-group" open><summary><h3>Administration</h3></summary><ul><li>Branding, users and roles, departments, categories and routing, set in the browser.</li><li>Sign-in through the town's identity provider: Microsoft Entra ID, Okta, Auth0 or OIDC.</li><li>Feature modules: switch on only what the town uses.</li><li>Email and text-message providers of the town's choice.</li></ul></details><details class="fx-group" open><summary><h3>Records and security</h3></summary><ul><li>The clerk sets records retention; legal holds override it.</li><li>Every staff and administrator action is in a tamper-evident, hash-chained audit log.</li><li>Resident contact details are encrypted with a key the town controls.</li><li>Passwords and keys can be kept in the town's own key vault.</li></ul></details><details class="fx-group" open><summary><h3>Integrations and operations</h3></summary><ul><li>Open311 GeoReport v2 API, with keys the town issues.</li><li>Connectors for Accela, Esri ArcGIS, Tyler, Open311 or any REST system.</li><li>Signed releases: a second administrator approves each update, with rollback.</li><li>Encrypted backups and a system health page.</li></ul></details><details class="fx-group" open><summary><h3>Research Lab</h3></summary><ul><li>An optional module for analysts and universities.</li><li>Six research packs an admin turns on one at a time.</li><li>CSV and GeoJSON exports that leave out free text and contact details.</li></ul></details></div>
     </div>
   </section>
 
@@ -3080,25 +3173,24 @@
     </div>
   </section>
 
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <a class="footer-logo" href="/">
-          <img src="pinpoint311_logo_dark_transparent.png" alt="Pinpoint 311" style="height:24px;width:auto">
-        </a>
-        <div class="footer-right">
-          <a class="footer-link" href="#release">All features</a>
-          <a class="footer-link" href="https://github.com/Pinpoint-311/Pinpoint-311" target="_blank">GitHub</a>
-          <a class="footer-link" href="get-started.html#setup-guide">Docs</a>
-          <a class="footer-link" href="https://github.com/Pinpoint-311/Pinpoint-311/blob/main/LICENSE"
-            target="_blank">License</a>
-          <a class="footer-link" href="#security">Security</a>
-          <a class="footer-link" href="mailto:team@pinpoint311.org">Contact</a>
-          <span class="footer-badge">Fiscally sponsored by Hack Club · 501(c)(3)</span>
+  <footer class="pf">
+    <div class="pf-wrap">
+      <div class="pf-top">
+        <div class="pf-brand">
+          <a href="/" aria-label="Pinpoint 311 home"><img src="pinpoint311_logo_dark_transparent.png" alt="Pinpoint 311" width="140" height="24" style="height:24px;width:auto"></a>
+          <p>Free, open-source 311 software. Towns run it on their own servers and keep their data.</p>
+        </div>
+        <div class="pf-cols" role="navigation" aria-label="Footer">
+          <div><h2>Product</h2><a href="/#features">What it changes</a><a href="/#location">Location and routing</a><a href="/#release">All features</a><a href="/#regional">Counties and shared services</a><a href="/#cost">Costs</a><a href="/#security">Security</a></div>
+          <div><h2>Get started</h2><a href="demo-launcher.html">Live demo</a><a href="get-started.html">Setup guide</a><a href="https://github.com/Pinpoint-311/Pinpoint-311" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Pinpoint-311/Pinpoint-311/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
+          <div><h2>Project</h2><a href="about.html">About</a><a href="mailto:team@pinpoint311.org">team@pinpoint311.org</a><a href="https://hcb.hackclub.com/pinpoint-311" target="_blank" rel="noopener">Public finances</a><a href="https://hcb.hackclub.com/donations/start/pinpoint-311" target="_blank" rel="noopener">Donate</a></div>
         </div>
       </div>
+      <div class="pf-bottom">
+        <span>© 2024–2026 Pinpoint 311 · MIT License</span>
+        <span>Fiscally sponsored by <a href="https://hackclub.com" target="_blank" rel="noopener">Hack Club</a>, a 501(c)(3) nonprofit · EIN 81-2908499</span>
+      </div>
     </div>
-    <div class="footer-copy">© 2024–2026 Pinpoint 311 · MIT License</div>
   </footer>
 
   <script>
@@ -3340,7 +3432,7 @@
           jump(P(352, 246)); pin.style.opacity = 1; len = 4600;
           at(500, () => { tapAt(P(308.5, 191.9)); });
           at(650, () => pop.classList.add('on'));
-          at(1600, () => { tapAt(P(422, 129)); btn.classList.add('press'); });
+          at(1600, () => { const m = root.querySelector('.gx-map').getBoundingClientRect(), r = btn.getBoundingClientRect(); tapAt([(r.left + r.width / 2 - m.left) / m.width * 100, (r.top + r.height / 2 - m.top) / m.height * 100]); btn.classList.add('press'); });
           at(1850, () => { pop.classList.remove('on'); put(pin, P(308.5, 191.9)); });
           at(2300, () => { addr.textContent = 'Honeysuckle Dr'; card.classList.add('ringed'); res[1].classList.add('on'); });
         } else {
@@ -3355,6 +3447,33 @@
       chips.forEach((c, k) => c.addEventListener('click', () => play(k, !still)));
       new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (visible && !running) { running = true; play(scene, !still); } }), { threshold: .4 }).observe(root);
       play(0, false);
+    })();
+
+    // ── FULL LIST: groups start folded on phones ──
+    (function () {
+      const mq = window.matchMedia('(max-width: 700px)'); const gs = [...document.querySelectorAll('#release .fx-group')];
+      const apply = () => gs.forEach((g, i) => { if (mq.matches) { if (i > 0) g.open = false; } else g.open = true; });
+      gs.forEach((g) => g.querySelector('summary').addEventListener('click', (e) => { if (!mq.matches) e.preventDefault(); }));
+      apply(); mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply);
+    })();
+
+    // ── REGIONAL: a report travels from the front door to one destination at a time ──
+    (function () {
+      const rg = document.querySelector('.rg'); if (!rg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const dot = rg.querySelector('.rg-dot'), flow = rg.querySelector('.rg-flow'), towns = [...rg.querySelectorAll('.rg-t')];
+      let i = 0, timer = null;
+      function step() {
+        const t = towns[i], fr = flow.getBoundingClientRect(), tr = t.getBoundingClientRect();
+        const x = tr.left + tr.width / 2 - fr.left;
+        towns.forEach((o) => o.classList.remove('hit'));
+        dot.style.transition = 'none'; dot.style.left = '50%'; dot.style.top = '0px'; dot.style.opacity = 1; void dot.offsetWidth;
+        dot.style.transition = 'left .7s cubic-bezier(.4,0,.2,1) .35s, top .35s ease, opacity .2s';
+        dot.style.top = (fr.height / 2) + 'px';
+        setTimeout(() => { dot.style.transition = 'left .6s cubic-bezier(.4,0,.2,1), top .35s ease .6s, opacity .25s ease 1s'; dot.style.left = x + 'px'; dot.style.top = (fr.height + 6) + 'px'; dot.style.opacity = 0; }, 380);
+        setTimeout(() => t.classList.add('hit'), 1250);
+        i = (i + 1) % towns.length;
+      }
+      new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !timer) { step(); timer = setInterval(step, 2400); } else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; } }), { threshold: .4 }).observe(rg);
     })();
 
     // ── SCROLL REVEAL ──
