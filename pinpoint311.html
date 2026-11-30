@@ -2487,7 +2487,7 @@
     .loc-k { font-size:.72rem; color:var(--muted); font-weight:600; margin-bottom:.15rem }
     .loc-v { font-size:.85rem; font-weight:600; color:#fff }
     .rf-roles .section-h2 { max-width:none }
-    .rl-scroll .rl-pin { position:sticky; top:64px; min-height:calc(100vh - 64px); display:flex; flex-direction:column; justify-content:flex-start; padding:2rem 0 1rem }
+    .rl-scroll .rl-pin { position:sticky; top:64px; padding:1.75rem 0 1rem }
     .rl-scroll .rl-tabs { margin-top:0 }
     .rl-scroll .rl-step-d { transition:opacity .3s }
     .rl-head { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin:2rem 0 2.25rem }
@@ -3254,7 +3254,8 @@
       const indexOf = (t, i) => flat.findIndex(([a, b]) => a === t && b === i);
 
       // scroll mode
-      function trackGeom() { const r = track.getBoundingClientRect(); return { top: r.top + window.scrollY, span: track.offsetHeight - window.innerHeight + 64 }; }
+      const pin = root.querySelector('.rl-pin'); let pinTall = 0;
+      function trackGeom() { const r = track.getBoundingClientRect(); return { top: r.top + window.scrollY, span: Math.max(1, track.offsetHeight - (pinTall || pin.offsetHeight)) }; }
       function onScroll() {
         if (!scrollMode) return;
         const { top, span } = trackGeom(); const prog = Math.min(0.9999, Math.max(0, (window.scrollY - top) / span));
@@ -3268,7 +3269,13 @@
       function setMode() {
         scrollMode = bigScreen() && !still;
         root.classList.toggle('rl-scroll', scrollMode); root.classList.toggle('rl-roles-auto', !scrollMode && !still);
-        track.style.height = scrollMode ? (flat.length * STEP_VH + 100) + 'vh' : '';
+        if (scrollMode) {
+          // sized so the section ends right under the last tab, with no empty band
+          const was = panels.map((p) => p.hidden); let tall = 0;
+          panels.forEach((q, j) => (q.hidden = j !== panels.length - 1)); tall = pin.offsetHeight; // the last tab is what sits there when the section ends
+          panels.forEach((p, k) => (p.hidden = was[k])); pinTall = tall;
+          track.style.height = 'calc(' + (flat.length * STEP_VH) + 'vh + ' + tall + 'px)';
+        } else { track.style.height = ''; }
         if (scrollMode) { clearInterval(timer); onScroll(); } else restart();
       }
 
@@ -3296,7 +3303,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(setMode, 150); });
       panels.forEach((p) => { const im = p.querySelector('.rl-stage img'); p.querySelector('.rl-stage').dataset.want = im.getAttribute('src'); });
-      root.querySelector('.rl-skip').addEventListener('click', () => { const r = track.getBoundingClientRect(); window.scrollTo({ top: r.top + scrollY + track.offsetHeight - 40, behavior: still ? 'auto' : 'smooth' }); });
+      root.querySelector('.rl-skip').addEventListener('click', () => { const r = track.getBoundingClientRect(); window.scrollTo({ top: r.top + scrollY + track.offsetHeight - 140, behavior: still ? 'auto' : 'smooth' }); });
       go(0); setMode();
     })();
 
