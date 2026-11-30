@@ -64,7 +64,7 @@ Residents report non-emergency problems (a pothole, a broken streetlight, a miss
 
 - Homepage: https://pinpoint311.org
 - GitHub: https://github.com/Pinpoint-311/Pinpoint-311
-- Setup guide: https://pinpoint311.org/get-started
+- Contact form: https://pinpoint311.org/get-started
 - Live demo: https://pinpoint311.org/demo-launcher
 - About: https://pinpoint311.org/about
 
