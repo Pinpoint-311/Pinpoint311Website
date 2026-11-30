@@ -2520,6 +2520,7 @@
       .fx-group ul { padding-bottom:1rem }
     }
     /* regional callout */
+    .rg-sep { margin-top:.9rem; display:inline-block; font-size:.88rem; color:#fff; padding:.45rem .8rem; border-radius:10px; background:rgba(255,255,255,.05); border:1px solid var(--border2) }
     .rg { position:relative; max-width:500px; width:100%; justify-self:center; padding:1.25rem; border-radius:20px; border:1px solid var(--border2); background:var(--navy-card) }
     .rg-door, .rg-console { display:flex; gap:.75rem; align-items:center; padding:.9rem 1rem; border-radius:14px; background:rgba(99,102,241,.14); border:1px solid var(--purple-border) }
     .rg-console { background:rgba(255,255,255,.04); border-color:var(--border2); margin-top:1rem }
@@ -2955,32 +2956,33 @@
       <div class="ai-inner">
         <div>
           <div class="reveal">
-            <h2 class="section-h2 rf-h2">One front door for <em>the whole county.</em></h2>
-            <p class="section-sub" style="margin-top:.75rem">For counties and shared-service groups. Residents report from one site; each town keeps its own system.</p>
+            <h2 class="section-h2 rf-h2">One front door for <em>a whole region.</em></h2>
+            <p class="section-sub" style="margin-top:.75rem">For any group of towns that shares services, such as a county, a state agency or a regional council. Residents report from one site; each town keeps its own system.</p>
+            <p class="rg-sep">This regional setup is a separate offering from the self-hosted version a single town runs.</p>
           </div>
           <div class="ai-list">
-            <div class="ai-item reveal"><div class="ai-num">1</div><div><div class="ai-item-title">Residents don’t pick the agency</div><div class="ai-item-desc">They describe the problem and drop a pin. The pin decides which town, county or state agency gets it.</div></div></div>
+            <div class="ai-item reveal"><div class="ai-num">1</div><div><div class="ai-item-title">Residents don’t pick the agency</div><div class="ai-item-desc">They describe the problem and drop a pin. The pin decides who gets it: a town, or a shared agency such as a county or state road department.</div></div></div>
             <div class="ai-item reveal"><div class="ai-num">2</div><div><div class="ai-item-title">Each town runs its own system</div><div class="ai-item-desc">Its own categories, routing rules, staff and data. Staff only see their own town’s requests.</div></div></div>
             <div class="ai-item reveal"><div class="ai-num">3</div><div><div class="ai-item-title">Towns can keep what they use</div><div class="ai-item-desc">A town on another 311 system can stay on it; the front door hands its reports there.</div></div></div>
-            <div class="ai-item reveal"><div class="ai-num">4</div><div><div class="ai-item-title">One console for the host agency</div><div class="ai-item-desc">Add, suspend or retire a town, and see requests across towns. Hosted by the county or lead agency’s IT.</div></div></div>
+            <div class="ai-item reveal"><div class="ai-num">4</div><div><div class="ai-item-title">One console for the lead agency</div><div class="ai-item-desc">Add, suspend or retire a town, and see requests across towns. Hosted by the lead agency’s IT.</div></div></div>
           </div>
-          <p class="rg-more reveal"><a href="mailto:team@pinpoint311.org?subject=Regional%20setup">Ask for a regional demo <span aria-hidden="true">→</span></a></p>
+          <p class="rg-more reveal"><a href="mailto:team@pinpoint311.org?subject=Regional%20setup">Ask about regional setup <span aria-hidden="true">→</span></a></p>
         </div>
-        <div class="rg reveal" aria-label="Diagram: one county front door sends each report to the right town or agency">
+        <div class="rg reveal" aria-label="Diagram: one regional front door sends each report to the right town or agency">
           <div class="rg-door">
             <span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            <div><b>County front door</b><span>311.yourcounty.gov · one site for every town</span></div>
+            <div><b>Regional front door</b><span>311.yourregion.gov · one site for every town</span></div>
           </div>
           <div class="rg-flow" aria-hidden="true"><span class="rg-dot"></span></div>
           <div class="rg-towns">
             <div class="rg-t" data-i="0"><b>Town A</b><span>Pinpoint 311</span><small>Own categories, staff and data</small></div>
             <div class="rg-t" data-i="1"><b>Town B</b><span>Pinpoint 311</span><small>Own routing rules</small></div>
             <div class="rg-t rg-t-ext" data-i="2"><b>Town C</b><span>Its current system</span><small>Reports handed to it</small></div>
-            <div class="rg-t rg-t-co" data-i="3"><b>County roads</b><span>The county’s queue</span><small>Filed with the county, which is on the front door too</small></div>
+            <div class="rg-t rg-t-co" data-i="3"><b>Shared agency</b><span>e.g. county or state roads</span><small>Filed with that agency’s queue</small></div>
           </div>
           <div class="rg-console">
             <span class="rg-ic rg-ic-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
-            <div><b>Host console</b><span>Add, suspend or retire towns · requests across towns</span></div>
+            <div><b>Lead agency console</b><span>Add, suspend or retire towns · requests across towns</span></div>
           </div>
         </div>
       </div>
@@ -3181,7 +3183,7 @@
           <p>Free, open-source 311 software. Towns run it on their own servers and keep their data.</p>
         </div>
         <div class="pf-cols" role="navigation" aria-label="Footer">
-          <div><h2>Product</h2><a href="/#features">What it changes</a><a href="/#location">Location and routing</a><a href="/#release">All features</a><a href="/#regional">Counties and shared services</a><a href="/#cost">Costs</a><a href="/#security">Security</a></div>
+          <div><h2>Product</h2><a href="/#features">What it changes</a><a href="/#location">Location and routing</a><a href="/#release">All features</a><a href="/#regional">Regional setup</a><a href="/#cost">Costs</a><a href="/#security">Security</a></div>
           <div><h2>Get started</h2><a href="demo-launcher.html">Live demo</a><a href="get-started.html">Setup guide</a><a href="https://github.com/Pinpoint-311/Pinpoint-311" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Pinpoint-311/Pinpoint-311/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
           <div><h2>Project</h2><a href="about.html">About</a><a href="mailto:team@pinpoint311.org">team@pinpoint311.org</a><a href="https://hcb.hackclub.com/pinpoint-311" target="_blank" rel="noopener">Public finances</a><a href="https://hcb.hackclub.com/donations/start/pinpoint-311" target="_blank" rel="noopener">Donate</a></div>
         </div>
