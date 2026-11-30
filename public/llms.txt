@@ -46,7 +46,6 @@ Residents report non-emergency problems (a pothole, a broken streetlight, a miss
 ## Integrations
 
 - Open311 GeoReport v2 API with keys the town issues.
-- Connectors for Accela, Esri ArcGIS, Tyler, Open311 and generic REST.
 
 ## Research Lab (optional)
 
