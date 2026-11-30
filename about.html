@@ -79,10 +79,10 @@
         }
 
         :root {
-            --navy: #151929;
-            --navy-2: #1c2240;
-            --navy-3: #232b4e;
-            --navy-card: #1e2544;
+            --navy: #16143a;
+            --navy-2: #252160;
+            --navy-3: #2e2a78;
+            --navy-card: #28245f;
             --purple: #6366f1;
             --purple-dim: rgba(99, 102, 241, 0.18);
             --purple-border: rgba(99, 102, 241, 0.28);
@@ -94,7 +94,7 @@
             --white: #ffffff;
             --muted: rgba(255, 255, 255, 0.5);
             --muted2: rgba(255, 255, 255, 0.3);
-            --border: rgba(255, 255, 255, 0.07);
+            --border: rgba(255, 255, 255, 0.09);
             --border2: rgba(255, 255, 255, 0.12);
             --banner-height: 38px;
         }
@@ -192,7 +192,7 @@
             justify-content: space-between;
             padding: 0 2.5rem;
             height: 60px;
-            background: rgba(21, 25, 41, 0.85);
+            background: rgba(30, 27, 75, 0.85);
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border)
         }
@@ -875,7 +875,7 @@
                 top: calc(var(--banner-height) + 60px);
                 left: 0;
                 right: 0;
-                background: rgba(21, 25, 41, .97);
+                background: rgba(30, 27, 75, .97);
                 backdrop-filter: blur(20px);
                 flex-direction: column;
                 padding: 1.5rem;
@@ -899,7 +899,15 @@
                 padding: 1.75rem
             }
         }
-    </style>
+        /* backdrop: deep ink-indigo with a quiet dot grid (bg-grid.js) */
+    body { background:#16143a radial-gradient(1200px 700px at 50% -10%, rgba(99,102,241,.22), transparent 70%) no-repeat }
+    .bg-grid { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none }
+    .sh-title, .cta-section h2 { font-weight:600 !important; letter-spacing:-0.02em !important }
+    .about-hero h1 { font-weight:700 !important; letter-spacing:-0.035em !important; line-height:1.05 }
+    .cta-actions a { text-decoration:none; display:inline-flex; align-items:center; justify-content:center }
+    .values-section .value-card { text-align:left }
+    .values-section .value-card h3 { margin-bottom:.5rem }
+  </style>
 <style>:root{--banner-height:0px} .value-emoji,.glow,.mission-icon{display:none}</style>
 </head>
 
@@ -931,55 +939,26 @@
         <div class="container">
             <div class="reveal">
                 <h1>Built for communities, not for profit.</h1>
-                <p>Pinpoint 311 is a free, open-source municipal reporting platform created because every community —
-                    regardless of budget — deserves modern infrastructure tools.</p>
+                <p>Free, open-source 311 software. Towns run it on their own servers and keep their data.</p>
             </div>
         </div>
     </section>
 
     <hr class="div-line" />
 
-    <!-- MISSION -->
-    <section class="mission-section">
+    <!-- PRINCIPLES -->
+    <section class="values-section">
         <div class="container">
             <div class="reveal">
-                <div class="sh-label">Our Mission</div>
-                <div class="sh-title">Good 311 software for every town, at no license cost.</div>
-                <div class="sh-sub">Too many towns are stuck choosing between expensive SaaS platforms and
-                    phone-and-email chaos. We believe there's a better way.</div>
+                <div class="sh-title">How Pinpoint 311 is built</div>
             </div>
-            <div class="mission-grid">
-                <div class="mission-card reveal">
-                    <div class="mission-icon"
-                        style="background:var(--purple-dim);border:1px solid var(--purple-border);color:var(--purple-light)">
-                        $0</div>
-                    <h3>Free forever — really</h3>
-                    <p>No tiers, no "contact sales," no per-seat pricing. The full platform is MIT licensed and always
-                        will be. You only pay for third-party APIs you choose to use.</p>
-                </div>
-                <div class="mission-card reveal">
-                    <div class="mission-icon"
-                        style="background:var(--green-dim);border:1px solid var(--green-border);color:var(--green)">OS
-                    </div>
-                    <h3>Fully open-source</h3>
-                    <p>Every line of code is public on GitHub. Fork it, audit it, modify it. No vendor lock-in, no
-                        phone-home, no hidden dependencies. Your data stays on your server.</p>
-                </div>
-                <div class="mission-card reveal">
-                    <div class="mission-icon"
-                        style="background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#f59e0b">AI
-                    </div>
-                    <h3>AI that staff control</h3>
-                    <p>Pluggable AI-assisted triage (Gemini, OpenAI, Anthropic), photo analysis, and conversational analytics — but every AI action
-                        requires human approval. No automation without accountability.</p>
-                </div>
-                <div class="mission-card reveal">
-                    <div class="mission-icon"
-                        style="background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.25);color:#ec4899">EQ
-                    </div>
-                    <h3>Equity by default</h3>
-                    <p>An optional research lab with Census and Social Vulnerability Index context and exports that leave out free text and contact details — so researchers can study and improve municipal equity.</p>
-                </div>
+            <div class="values-grid">
+                <div class="value-card reveal"><h3>Free to use</h3><p>MIT licensed, with no tiers or per-seat fees. Optional services such as AI, translation and text messages are billed by their providers, and only if a town turns them on.</p></div>
+                <div class="value-card reveal"><h3>Open to inspect</h3><p>Every line of code is on GitHub. A town can audit it, change it, or keep running it on its own.</p></div>
+                <div class="value-card reveal"><h3>The town keeps its data</h3><p>It runs on the town’s server, with no telemetry. Resident contact details are encrypted with a key the town controls.</p></div>
+                <div class="value-card reveal"><h3>People decide</h3><p>AI suggests a priority and a summary. Staff accept or change it, and the audit log records who decided.</p></div>
+                <div class="value-card reveal"><h3>Open to everyone</h3><p>No account needed to report. More than 100 languages with translation on. Built toward WCAG 2.1 AA.</p></div>
+                <div class="value-card reveal"><h3>Open to study</h3><p>Researchers get anonymized exports without free text or contact details, so service equity can be measured.</p></div>
             </div>
         </div>
     </section>
@@ -990,7 +969,6 @@
     <section class="founder-section">
         <div class="container">
             <div class="reveal">
-                <div class="sh-label">Founder</div>
                 <div class="sh-title">Who builds Pinpoint 311</div>
             </div>
             <div class="founder-card reveal">
@@ -1039,7 +1017,6 @@
     <section class="nonprofit-section">
         <div class="container">
             <div class="reveal">
-                <div class="sh-label">Nonprofit Status</div>
                 <div class="sh-title">Fiscally sponsored by Hack Club</div>
                 <div class="sh-sub">Pinpoint 311 operates as a fiscally sponsored project under Hack Club, a 501(c)(3)
                     nonprofit organization.</div>
@@ -1050,13 +1027,8 @@
                             Club</a>, a 501(c)(3) nonprofit (EIN: 81-2908499). This means all donations to Pinpoint 311
                         are tax-deductible, and the project operates under the full legal framework and transparency
                         requirements of a registered nonprofit.</p>
-                    <p>Fiscal sponsorship through Hack Club provides Pinpoint 311 with the accountability infrastructure
-                        of a classic nonprofit — bank account controls, transparent ledger, annual reporting — while
-                        keeping our focus entirely on building great software for municipalities.</p>
-                    <p>Every dollar donated goes directly toward development, infrastructure, and expanding access to
-                        free civic technology. Our finances are fully transparent through <a
-                            href="https://hcb.hackclub.com/pinpoint-311" target="_blank">Hack Club Bank (HCB)</a>, where
-                        you can see every transaction in real time.</p>
+                    <p>Hack Club holds the project’s bank account and keeps a public ledger, so the project runs under a registered nonprofit’s controls.</p>
+                    <p>Every transaction is public on <a href="https://hcb.hackclub.com/pinpoint-311" target="_blank">Hack Club Bank (HCB)</a>.</p>
                 </div>
                 <div class="nonprofit-sidebar">
                     <div style="font-size:.82rem;font-weight:700;margin-bottom:1rem">Organization Details</div>
@@ -1095,67 +1067,15 @@
 
     <hr class="div-line" />
 
-    <!-- VALUES -->
-    <section class="values-section">
-        <div class="container">
-            <div class="reveal">
-                <div class="sh-label">Our Values</div>
-                <div class="sh-title">What we believe</div>
-            </div>
-            <div class="values-grid">
-                <div class="value-card reveal">
-                    <div class="value-emoji">🔓</div>
-                    <h3>Radical Openness</h3>
-                    <p>Every line of code, every financial transaction, every design decision — public and auditable.
-                    </p>
-                </div>
-                <div class="value-card reveal">
-                    <div class="value-emoji">🏛️</div>
-                    <h3>Trust you can check</h3>
-                    <p>Sign-in through your identity provider (Auth0, Okta, Microsoft Entra ID), encryption with keys you control, a tamper-evident audit log, and accessibility built toward WCAG 2.1 AA.</p>
-                </div>
-                <div class="value-card reveal">
-                    <div class="value-emoji">🤝</div>
-                    <h3>Human Over Algorithm</h3>
-                    <p>AI suggests. Humans decide. Every automated score requires explicit staff approval before it's
-                        saved.</p>
-                </div>
-                <div class="value-card reveal">
-                    <div class="value-emoji">🌍</div>
-                    <h3>Universal Access</h3>
-                    <p>More than 100 languages with translation turned on. No login required. No paywalls. Every community gets the same features, regardless
-                        of size or budget.</p>
-                </div>
-                <div class="value-card reveal">
-                    <div class="value-emoji">🔬</div>
-                    <h3>Research-Ready</h3>
-                    <p>Privacy-preserved exports with PII redaction so universities can study civic engagement and
-                        equity gaps.</p>
-                </div>
-                <div class="value-card reveal">
-                    <div class="value-emoji">🏠</div>
-                    <h3>Data Sovereignty</h3>
-                    <p>Self-hosted on your infrastructure. No data ever leaves your server. No telemetry, no phone-home,
-                        no cloud dependency.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <hr class="div-line" />
-
     <!-- CTA -->
     <section class="cta-section">
         <div class="container">
             <div class="reveal">
-                <h2>Ready to try Pinpoint 311 in your town?</h2>
-                <p>Deploy in minutes on your existing server. No vendor, no lock-in, no license fee — ever.</p>
+                <h2>Try Pinpoint 311 in your town.</h2>
+                <p>Run it on a server you already have, or try the live demo first.</p>
                 <div class="cta-actions">
-                    <button class="btn-primary" onclick="window.location.href='/get-started'">Get Started Free
-                        →</button>
-                    <button class="btn-ghost"
-                        onclick="window.open('https://github.com/Pinpoint-311/Pinpoint-311','_blank')">View on
-                        GitHub</button>
+                    <a class="btn-primary" href="get-started.html">Get started</a>
+                    <a class="btn-ghost" href="demo-launcher.html">Try the demo</a>
                 </div>
             </div>
         </div>
@@ -1180,7 +1100,7 @@
                 </div>
             </div>
         </div>
-        <div class="footer-copy">© 2024–2026 Pinpoint 311. MIT License. No vendor lock-in, ever.</div>
+        <div class="footer-copy">© 2024–2026 Pinpoint 311 · MIT License</div>
     </footer>
 
     <script>
@@ -1198,6 +1118,7 @@
         document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     </script>
   <script type="module" src="/src/analytics.js"></script>
+  <script src="bg-grid.js" defer></script>
 </body>
 
 </html>

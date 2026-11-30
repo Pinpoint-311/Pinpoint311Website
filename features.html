@@ -60,10 +60,10 @@
     }
 
     :root {
-      --navy: #151929;
-      --navy-2: #1c2240;
-      --navy-3: #232b4e;
-      --navy-card: #1e2544;
+      --navy: #16143a;
+      --navy-2: #252160;
+      --navy-3: #2e2a78;
+      --navy-card: #28245f;
       --purple: #6366f1;
       --purple-dim: rgba(99, 102, 241, 0.18);
       --purple-border: rgba(99, 102, 241, 0.28);
@@ -76,7 +76,7 @@
       --white: #ffffff;
       --muted: rgba(255, 255, 255, 0.65);
       --muted2: rgba(255, 255, 255, 0.5);
-      --border: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.09);
       --border2: rgba(255, 255, 255, 0.12);
       --banner-height: 38px;
     }
@@ -165,7 +165,7 @@
       justify-content: space-between;
       padding: 0 2.5rem;
       height: 60px;
-      background: rgba(21, 25, 41, 0.85);
+      background: rgba(30, 27, 75, 0.85);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
     }
@@ -551,7 +551,7 @@
     }
 
     .mockup-inner {
-      background: linear-gradient(180deg, #1e2450 0%, #191e3a 100%);
+      background: linear-gradient(180deg, #2c2874 0%, #221f5c 100%);
       padding: 1.75rem 1.75rem 0;
       display: flex;
       flex-direction: column;
@@ -1708,7 +1708,7 @@
         top: calc(var(--banner-height) + 60px);
         left: 0;
         right: 0;
-        background: rgba(19, 23, 46, .97);
+        background: rgba(30, 27, 75, .97);
         backdrop-filter: blur(20px);
         border-bottom: 1px solid var(--border);
         flex-direction: column;
@@ -2344,7 +2344,7 @@
     .rl-stage { position:relative; aspect-ratio:16/10; overflow:hidden }
     .rl-stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; transition:opacity .35s ease, transform 1.1s cubic-bezier(.4,0,.2,1) }
     .rl-stage img.out { opacity:0 }
-    .rl-ring { position:absolute; border:2px solid var(--green); border-radius:10px; box-shadow:0 0 0 9999px rgba(10,12,30,.35), 0 0 24px rgba(34,211,165,.35); transition:all .7s cubic-bezier(.4,0,.2,1); pointer-events:none }
+    .rl-ring { position:absolute; border:2px solid var(--green); border-radius:10px; box-shadow:0 0 0 9999px rgba(20,17,60,.35), 0 0 24px rgba(34,211,165,.35); transition:all .7s cubic-bezier(.4,0,.2,1); pointer-events:none }
     html:not(.js) .rl-ring { display:none }
     .rl-more { margin-top:3rem }
     .rl-more a { color:var(--purple-light); font-weight:600; text-decoration:none }
@@ -2379,6 +2379,9 @@
       .rf-table th, .rf-table td { padding:.7rem .7rem }
       .nav-actions .nav-btn-ghost { display:none }
     }
+      /* backdrop: deep ink-indigo with a quiet dot grid (bg-grid.js) */
+    body { background:#16143a radial-gradient(1200px 700px at 50% -10%, rgba(99,102,241,.22), transparent 70%) no-repeat }
+    .bg-grid { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none }
   </style>
 </head>
 
@@ -2446,7 +2449,7 @@
         </div>
       </div>
     </div>
-    <div class="footer-copy">© 2024–2026 Pinpoint 311. MIT License. No vendor lock-in, ever.</div>
+    <div class="footer-copy">© 2024–2026 Pinpoint 311 · MIT License</div>
   </footer>
 
   <script>
@@ -2470,6 +2473,7 @@
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   </script>
   <script type="module" src="/src/analytics.js"></script>
+  <script src="bg-grid.js" defer></script>
 </body>
 
 </html>

@@ -161,10 +161,10 @@
     }
 
     :root {
-      --navy: #151929;
-      --navy-2: #1c2240;
-      --navy-3: #232b4e;
-      --navy-card: #1e2544;
+      --navy: #16143a;
+      --navy-2: #252160;
+      --navy-3: #2e2a78;
+      --navy-card: #28245f;
       --purple: #6366f1;
       --purple-dim: rgba(99, 102, 241, 0.18);
       --purple-border: rgba(99, 102, 241, 0.28);
@@ -177,7 +177,7 @@
       --white: #ffffff;
       --muted: rgba(255, 255, 255, 0.65);
       --muted2: rgba(255, 255, 255, 0.5);
-      --border: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.09);
       --border2: rgba(255, 255, 255, 0.12);
       --banner-height: 38px;
     }
@@ -266,7 +266,7 @@
       justify-content: space-between;
       padding: 0 2.5rem;
       height: 60px;
-      background: rgba(21, 25, 41, 0.85);
+      background: rgba(30, 27, 75, 0.85);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
     }
@@ -652,7 +652,7 @@
     }
 
     .mockup-inner {
-      background: linear-gradient(180deg, #1e2450 0%, #191e3a 100%);
+      background: linear-gradient(180deg, #2c2874 0%, #221f5c 100%);
       padding: 1.75rem 1.75rem 0;
       display: flex;
       flex-direction: column;
@@ -1809,7 +1809,7 @@
         top: calc(var(--banner-height) + 60px);
         left: 0;
         right: 0;
-        background: rgba(19, 23, 46, .97);
+        background: rgba(30, 27, 75, .97);
         backdrop-filter: blur(20px);
         border-bottom: 1px solid var(--border);
         flex-direction: column;
@@ -2419,6 +2419,22 @@
     .rf-outcomes h2 { font-size:clamp(1.25rem,2vw,1.55rem); line-height:1.25; letter-spacing:-.015em; margin-bottom:.6rem }
     .rf-outcomes p { color:var(--muted); line-height:1.6; max-width:38ch }
     @media (max-width: 960px) { .rf-outcomes { grid-template-columns:1fr; gap:2rem } }
+    .loc-player { max-width:500px; justify-self:center; width:100% }
+    .loc-chips { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.9rem }
+    .loc-chip { appearance:none; font:inherit; font-size:.85rem; font-weight:600; color:var(--muted); background:rgba(255,255,255,.04); border:1px solid var(--border2); border-radius:999px; padding:.42rem .9rem; cursor:pointer }
+    .loc-chip:hover { color:#fff }
+    .loc-chip[aria-selected="true"] { color:#fff; background:var(--purple-dim); border-color:var(--purple-border) }
+    .loc-chip:focus-visible { outline:2px solid var(--purple-light); outline-offset:2px }
+    .loc-frame { border-radius:16px; overflow:hidden; border:1px solid var(--border2); background:var(--navy-2); box-shadow:0 30px 70px -30px rgba(0,0,0,.65); aspect-ratio:688/754 }
+    .loc-frame video { display:block; width:100%; height:100%; object-fit:cover }
+    .loc-cap { margin-top:.8rem; font-size:.9rem; color:var(--muted); min-height:2.8em }
+    .loc-map { display:block; width:100%; height:auto; margin:0 0 .5rem; border-radius:12px; border:1px solid var(--border2) }
+    .loc-k { font-size:.72rem; color:var(--muted); font-weight:600; margin-bottom:.15rem }
+    .loc-v { font-size:.85rem; font-weight:600; color:#fff }
+    .rf-roles .section-h2 { max-width:none }
+    .rl-scroll .rl-pin { position:sticky; top:64px; min-height:calc(100vh - 64px); display:flex; flex-direction:column; justify-content:center; padding:1.5rem 0 }
+    .rl-scroll .rl-tabs { margin-top:0 }
+    .rl-scroll .rl-step-d { transition:opacity .3s }
     /* roles walkthrough */
     .rf-roles { padding:6rem 0 }
     .rl-tabs { display:flex; gap:.35rem; margin:2.25rem 0 2.5rem; padding:.3rem; border:1px solid var(--border2); border-radius:12px; width:max-content; max-width:100%; overflow-x:auto; background:rgba(255,255,255,.02) }
@@ -2448,7 +2464,7 @@
     .rl-stage { position:relative; aspect-ratio:16/10; overflow:hidden }
     .rl-stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; transition:opacity .35s ease, transform 1.1s cubic-bezier(.4,0,.2,1) }
     .rl-stage img.out { opacity:0 }
-    .rl-ring { position:absolute; border:2px solid var(--green); border-radius:10px; box-shadow:0 0 0 9999px rgba(10,12,30,.35), 0 0 24px rgba(34,211,165,.35); transition:all .7s cubic-bezier(.4,0,.2,1); pointer-events:none }
+    .rl-ring { position:absolute; border:2px solid var(--green); border-radius:10px; box-shadow:0 0 0 9999px rgba(20,17,60,.35), 0 0 24px rgba(34,211,165,.35); transition:all .7s cubic-bezier(.4,0,.2,1); pointer-events:none }
     html:not(.js) .rl-ring { display:none }
     .rl-more { margin-top:3rem }
     .rl-more a { color:var(--purple-light); font-weight:600; text-decoration:none }
@@ -2483,6 +2499,9 @@
       .rf-table th, .rf-table td { padding:.7rem .7rem }
       .nav-actions .nav-btn-ghost { display:none }
     }
+      /* backdrop: deep ink-indigo with a quiet dot grid (bg-grid.js) */
+    body { background:#16143a radial-gradient(1200px 700px at 50% -10%, rgba(99,102,241,.22), transparent 70%) no-repeat }
+    .bg-grid { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none }
   </style>
 </head>
 
@@ -2558,28 +2577,29 @@
   <!-- ── WHAT IT CHANGES, BY ROLE ── -->
   <section class="rf-roles" id="features">
     <div class="container">
-      <h2 class="section-h2 rf-h2">What it changes for each person.</h2>
+      <h2 class="section-h2 rf-h2">What Pinpoint changes for each person.</h2>
+      <div class="rl-track"><div class="rl-pin">
       <div class="rl-tabs" role="tablist" aria-label="Who uses it"><button class="rl-tab" role="tab" id="rl-tab-residents" aria-controls="rl-residents" aria-selected="true">Residents</button><button class="rl-tab" role="tab" id="rl-tab-staff" aria-controls="rl-staff" aria-selected="false" tabindex="-1">Staff</button><button class="rl-tab" role="tab" id="rl-tab-admins" aria-controls="rl-admins" aria-selected="false" tabindex="-1">Administrators</button><button class="rl-tab" role="tab" id="rl-tab-research" aria-controls="rl-research" aria-selected="false" tabindex="-1">Researchers</button><button class="rl-tab" role="tab" id="rl-tab-it" aria-controls="rl-it" aria-selected="false" tabindex="-1">IT</button></div>
       <div class="rl-panel" role="tabpanel" id="rl-residents" aria-labelledby="rl-tab-residents">
         <div class="rl-text">
           <h3 class="rl-outcome">Report a problem in a minute and hear back without calling.</h3>
-          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/report-form.webp" data-w="1600" data-h="1000" data-focus="24,25,52,49" data-alt="The report form with an address, a satellite map and a photo upload area."><button type="button" class="rl-step-btn"><span class="rl-step-h">No account, no app.</span><span class="rl-step-d">Pick a category, drop a pin or type an address, add photos. Faces and license plates in photos are blurred.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/res-track.webp" data-w="1800" data-h="1125" data-focus="7,35,87,30" data-alt="A resident’s tracking page for a blocked fire hydrant, showing its status and timeline."><button type="button" class="rl-step-btn"><span class="rl-step-h">Updates come to them.</span><span class="rl-step-d">Email or text alerts when the status changes, in their language, plus a private link to check any time.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/resident-home.webp" data-w="1600" data-h="1000" data-focus="78.5,1.5,10.5,6.5" data-alt="The resident home page with a language menu and service categories."><button type="button" class="rl-step-btn"><span class="rl-step-h">The whole site in their language.</span><span class="rl-step-d">More than 100 languages when translation is on. Staff reply in English; residents read it in theirs.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
+          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/report-form.webp" data-w="1600" data-h="1000" data-focus="24,25,52,49" data-alt="The report form with an address, a satellite map and a photo upload area."><button type="button" class="rl-step-btn"><span class="rl-step-h">No account, no app.</span><span class="rl-step-d">Pick a category, drop a pin or type an address, add photos. Faces and license plates in photos are blurred.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/res-track.webp" data-w="1800" data-h="1125" data-focus="7,35,87,30" data-alt="A resident’s tracking page for a blocked fire hydrant, showing its status and timeline."><button type="button" class="rl-step-btn"><span class="rl-step-h">Updates come to them.</span><span class="rl-step-d">Email or text alerts when the status changes, in their language, plus a private link to check any time.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/resident-home.webp" data-w="1600" data-h="1000" data-focus="78.6,2.3,10.4,6" data-alt="The resident home page with a language menu and service categories."><button type="button" class="rl-step-btn"><span class="rl-step-h">The whole site in their language.</span><span class="rl-step-d">More than 100 languages when translation is on. Staff reply in English; residents read it in theirs.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
         </div>
         <figure class="rl-shot"><div class="rl-stage"><img src="/product/report-form.webp" width="1600" height="1000" loading="lazy" alt="The report form with an address, a satellite map and a photo upload area." /><span class="rl-ring" aria-hidden="true" style="left:24%;top:25%;width:52%;height:49%"></span></div></figure>
       </div>
       <div class="rl-panel" role="tabpanel" id="rl-staff" aria-labelledby="rl-tab-staff">
         <div class="rl-text">
           <h3 class="rl-outcome">One queue, with what they need to decide.</h3>
-          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/staff-route.webp" data-w="1800" data-h="1124" data-focus="1.5,39,97,13" data-alt="A report with status buttons and its department and assignee."><button type="button" class="rl-step-btn"><span class="rl-step-h">Reports arrive in the right department.</span><span class="rl-step-d">Routing rules assign each report. Phone and walk-in requests go into the same queue.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-asset.webp" data-w="1800" data-h="1125" data-focus="48.5,45,49.5,25" data-alt="A report with the streetlight the resident selected, its ID, street and asset history."><button type="button" class="rl-step-btn"><span class="rl-step-h">They know exactly where, and what.</span><span class="rl-step-d">The parcel, zone and nearby schools come from the town’s map layers. If the resident picked a streetlight or hydrant, it’s attached with its past reports.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-ai.webp" data-w="1800" data-h="1124" data-focus="4,49,92,30" data-alt="An AI analysis panel with a suggested priority and an accept button."><button type="button" class="rl-step-btn"><span class="rl-step-h">Faster triage. Staff still decide.</span><span class="rl-step-d">Optional AI suggests a priority and a summary. Nothing is applied on its own.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-timeline.webp" data-w="1800" data-h="1125" data-focus="47,48,52,51" data-alt="A report timeline with status changes and a comment thread."><button type="button" class="rl-step-btn"><span class="rl-step-h">Everyone on the same page.</span><span class="rl-step-d">Public replies to the resident, internal notes with @-tags for colleagues, and a timeline of every change.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-workorder.webp" data-w="1800" data-h="1125" data-focus="1,26,98,35" data-alt="A printed work order with category, department, QR codes and a map."><button type="button" class="rl-step-btn"><span class="rl-step-h">Crews get a work order.</span><span class="rl-step-d">Printable, with a map, QR codes and the history at that location.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-sla.webp" data-w="1800" data-h="1125" data-focus="23,21,75,17" data-alt="Service level performance bars for each category against its target."><button type="button" class="rl-step-btn"><span class="rl-step-h">See where response times slip.</span><span class="rl-step-d">Each category is measured against its own target, so the late ones stand out.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
+          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/staff-route.webp" data-w="1800" data-h="1124" data-focus="1.5,39,97,13" data-alt="A report with status buttons and its department and assignee."><button type="button" class="rl-step-btn"><span class="rl-step-h">Reports arrive in the right department.</span><span class="rl-step-d">Routing rules assign each report. Phone and walk-in requests go into the same queue.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-asset.webp" data-w="1800" data-h="1125" data-focus="48.5,45,49.5,25" data-alt="A report with the streetlight the resident selected, its ID, street and asset history."><button type="button" class="rl-step-btn"><span class="rl-step-h">They know exactly where, and what.</span><span class="rl-step-d">The parcel, zone and nearby schools come from the town’s map layers. If the resident picked a streetlight or hydrant, it’s attached with its past reports.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-ai.webp" data-w="1800" data-h="1124" data-focus="4,49,92,30" data-alt="An AI analysis panel with a suggested priority and an accept button."><button type="button" class="rl-step-btn"><span class="rl-step-h">Faster triage. Staff still decide.</span><span class="rl-step-d">Optional AI suggests a priority and a summary. Nothing is applied on its own.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-timeline.webp" data-w="1800" data-h="1125" data-focus="47,48,52,51" data-alt="A report timeline with status changes and a comment thread."><button type="button" class="rl-step-btn"><span class="rl-step-h">Everyone on the same page.</span><span class="rl-step-d">Public replies to the resident, internal notes with @-tags for colleagues, and a timeline of every change.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-workorder.webp" data-w="1800" data-h="1125" data-focus="1,26,98,35" data-alt="A printed work order with category, department, QR codes and a map."><button type="button" class="rl-step-btn"><span class="rl-step-h">Crews get a work order.</span><span class="rl-step-d">Printable, with a map, QR codes and the history at that location.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/staff-sla.webp" data-w="1800" data-h="1125" data-focus="23,30.5,75,21" data-alt="Service level performance bars for each category against its target."><button type="button" class="rl-step-btn"><span class="rl-step-h">See where response times slip.</span><span class="rl-step-d">Each category is measured against its own target, so the late ones stand out.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
         </div>
         <figure class="rl-shot"><div class="rl-stage"><img src="/product/staff-route.webp" width="1800" height="1124" loading="lazy" alt="A report with status buttons and its department and assignee." /><span class="rl-ring" aria-hidden="true" style="left:1.5%;top:39%;width:97%;height:13%"></span></div></figure>
       </div>
       <div class="rl-panel" role="tabpanel" id="rl-admins" aria-labelledby="rl-tab-admins">
         <div class="rl-text">
           <h3 class="rl-outcome">Change how the town works without a vendor ticket.</h3>
-          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/admin-categories.webp" data-w="1600" data-h="1000" data-focus="14,18,78,34" data-alt="The service categories page with a card for each category."><button type="button" class="rl-step-btn"><span class="rl-step-h">Add a category in minutes.</span><span class="rl-step-d">Categories, departments and response targets are edited in the browser.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-routing.webp" data-w="1800" data-h="1125" data-focus="60,50,32,10" data-alt="A category editor with three routing modes, road-based routing selected."><button type="button" class="rl-step-btn"><span class="rl-step-h">Road reports reach the right agency.</span><span class="rl-step-d">Road-based routing checks the road at the pin and sends county and state roads to their owner.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-setup.webp" data-w="1800" data-h="1125" data-focus="29.5,28,45,43" data-alt="Service provider cards showing which connected services are working."><button type="button" class="rl-step-btn"><span class="rl-step-h">Use only the services you want.</span><span class="rl-step-d">AI, translation, maps, email and texts are optional, from the provider the town picks. Each shows whether it’s working.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-setup.webp" data-w="1800" data-h="1125" data-focus="66,25,25,17" data-alt="Service provider cards with the staff sign-in card highlighted."><button type="button" class="rl-step-btn"><span class="rl-step-h">Staff sign in with their town accounts.</span><span class="rl-step-d">Microsoft Entra ID, Okta, Auth0 or any OIDC provider. Roles decide what each person sees.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-compliance.webp" data-w="1800" data-h="1125" data-focus="28.5,11,62.5,40" data-alt="The document retention page with a seven-year policy and legal hold counts."><button type="button" class="rl-step-btn"><span class="rl-step-h">Records follow the clerk’s schedule.</span><span class="rl-step-d">Retention rules, legal holds, and an audit log of who changed what.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
+          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/admin-categories.webp" data-w="1600" data-h="1000" data-focus="28.5,23,62.5,31" data-alt="The service categories page with a card for each category."><button type="button" class="rl-step-btn"><span class="rl-step-h">Add a category in minutes.</span><span class="rl-step-d">Categories, departments and response targets are edited in the browser.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-routing.webp" data-w="1800" data-h="1125" data-focus="59.8,50.5,19.2,9.5" data-alt="A category editor with three routing modes, road-based routing selected."><button type="button" class="rl-step-btn"><span class="rl-step-h">Road reports reach the right agency.</span><span class="rl-step-d">Road-based routing checks the road at the pin and sends county and state roads to their owner.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-setup.webp" data-w="1800" data-h="1125" data-focus="30,28.5,60.5,43" data-alt="Service provider cards showing which connected services are working."><button type="button" class="rl-step-btn"><span class="rl-step-h">Use only the services you want.</span><span class="rl-step-d">AI, translation, maps, email and texts are optional, from the provider the town picks. Each shows whether it’s working.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-setup.webp" data-w="1800" data-h="1125" data-focus="70.3,29,19.5,13.5" data-alt="Service provider cards with the staff sign-in card highlighted."><button type="button" class="rl-step-btn"><span class="rl-step-h">Staff sign in with their town accounts.</span><span class="rl-step-d">Microsoft Entra ID, Okta, Auth0 or any OIDC provider. Roles decide what each person sees.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-compliance.webp" data-w="1800" data-h="1125" data-focus="28.5,11,62.5,40" data-alt="The document retention page with a seven-year policy and legal hold counts."><button type="button" class="rl-step-btn"><span class="rl-step-h">Records follow the clerk’s schedule.</span><span class="rl-step-d">Retention rules, legal holds, and an audit log of who changed what.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
         </div>
-        <figure class="rl-shot"><div class="rl-stage"><img src="/product/admin-categories.webp" width="1600" height="1000" loading="lazy" alt="The service categories page with a card for each category." /><span class="rl-ring" aria-hidden="true" style="left:14%;top:18%;width:78%;height:34%"></span></div></figure>
+        <figure class="rl-shot"><div class="rl-stage"><img src="/product/admin-categories.webp" width="1600" height="1000" loading="lazy" alt="The service categories page with a card for each category." /><span class="rl-ring" aria-hidden="true" style="left:28.5%;top:23%;width:62.5%;height:31%"></span></div></figure>
       </div>
       <div class="rl-panel" role="tabpanel" id="rl-research" aria-labelledby="rl-tab-research">
         <div class="rl-text">
@@ -2591,11 +2611,46 @@
       <div class="rl-panel" role="tabpanel" id="rl-it" aria-labelledby="rl-tab-it">
         <div class="rl-text">
           <h3 class="rl-outcome">Runs on your server, under your control.</h3>
-          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/it-health.webp" data-w="1800" data-h="1125" data-focus="28.5,10,62,38" data-alt="A system dashboard showing running services, memory, disk and CPU."><button type="button" class="rl-step-btn"><span class="rl-step-h">One server, a few containers.</span><span class="rl-step-d">Docker on Linux. System health shows each service and anything that needs attention.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-setup.webp" data-w="1800" data-h="1125" data-focus="28.5,10.5,62,14" data-alt="Service settings with secret storage and encryption key cards."><button type="button" class="rl-step-btn"><span class="rl-step-h">Data and keys stay with the town.</span><span class="rl-step-d">Resident contact details are encrypted with a key the town controls. Secrets can live in the town’s key vault.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/it-version.webp" data-w="1800" data-h="1125" data-focus="28,15,59,32" data-alt="A version control panel showing the running release and signed releases."><button type="button" class="rl-step-btn"><span class="rl-step-h">Updates need a second approver.</span><span class="rl-step-d">Signed releases only, approved by another administrator, with rollback.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/it-backups.webp" data-w="1800" data-h="1125" data-focus="28.5,64,62,10" data-alt="The compliance page with retention settings and a database backups section."><button type="button" class="rl-step-btn"><span class="rl-step-h">Encrypted backups.</span><span class="rl-step-d">Nightly backups to storage the town picks.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
+          <ol class="rl-steps"><li class="rl-step is-on" data-img="/product/it-health.webp" data-w="1800" data-h="1125" data-focus="28.5,10,62,38" data-alt="A system dashboard showing running services, memory, disk and CPU."><button type="button" class="rl-step-btn"><span class="rl-step-h">One server, a few containers.</span><span class="rl-step-d">Docker on Linux. System health shows each service and anything that needs attention.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/admin-setup.webp" data-w="1800" data-h="1125" data-focus="30.5,12.5,59.5,12.5" data-alt="Service settings with secret storage and encryption key cards."><button type="button" class="rl-step-btn"><span class="rl-step-h">Data and keys stay with the town.</span><span class="rl-step-d">Resident contact details are encrypted with a key the town controls. Secrets can live in the town’s key vault.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/it-version.webp" data-w="1800" data-h="1125" data-focus="28,15,59,28.5" data-alt="A version control panel showing the running release and signed releases."><button type="button" class="rl-step-btn"><span class="rl-step-h">Updates need a second approver.</span><span class="rl-step-d">Signed releases only, approved by another administrator, with rollback.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li><li class="rl-step" data-img="/product/it-backups.webp" data-w="1800" data-h="1125" data-focus="28.5,64,62,10" data-alt="The compliance page with retention settings and a database backups section."><button type="button" class="rl-step-btn"><span class="rl-step-h">Encrypted backups.</span><span class="rl-step-d">Nightly backups to storage the town picks.</span><span class="rl-bar" aria-hidden="true"><span></span></span></button></li></ol>
         </div>
         <figure class="rl-shot"><div class="rl-stage"><img src="/product/it-health.webp" width="1800" height="1125" loading="lazy" alt="A system dashboard showing running services, memory, disk and CPU." /><span class="rl-ring" aria-hidden="true" style="left:28.5%;top:10%;width:62%;height:38%"></span></div></figure>
       </div>
+      </div></div>
       <p class="rl-more"><a href="/features">Everything in the current release <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <hr class="div-line" />
+
+  <!-- ── LOCATION ── -->
+  <section class="ai-section loc-section" id="location">
+    <div class="container">
+      <div class="ai-inner loc-inner">
+        <div class="loc-player reveal">
+          <div class="loc-chips" role="tablist" aria-label="Location clips">
+            <button class="loc-chip" role="tab" aria-selected="true" data-src="/product/loc-asset.mp4" data-poster="/product/loc-asset.webp" data-cap="A resident picks the streetlight. The pin moves onto it.">The exact asset</button>
+            <button class="loc-chip" role="tab" aria-selected="false" tabindex="-1" data-src="/product/loc-road.mp4" data-poster="/product/loc-road.webp" data-cap="The pin is on a county road, so the resident is sent to the county.">Who owns the road</button>
+            <button class="loc-chip" role="tab" aria-selected="false" tabindex="-1" data-src="/product/loc-staff.mp4" data-poster="/product/loc-staff.webp" data-cap="Staff see the parcel, block and lot that the pin matched.">What staff see</button>
+          </div>
+          <div class="loc-frame">
+            <video id="locVideo" muted playsinline preload="none" poster="/product/loc-asset.webp" width="688" height="754" aria-label="Screen recording from a Pinpoint 311 town portal"><source src="/product/loc-asset.webm" type="video/webm" /><source src="/product/loc-asset.mp4" type="video/mp4" /></video>
+          </div>
+          <p class="loc-cap" id="locCap" aria-live="polite">A resident picks the streetlight. The pin moves onto it.</p>
+        </div>
+        <div>
+          <div class="reveal">
+            <h2 class="section-h2 rf-h2">Every report starts with where.</h2>
+            <p class="section-sub" style="margin-top:.75rem">Pinpoint checks the pin against your own map data as the report comes in. That decides who gets it and what staff see.</p>
+          </div>
+          <div class="ai-list">
+            <div class="ai-item reveal"><div class="ai-num">1</div><div><div class="ai-item-title">Routed by who owns the road</div><div class="ai-item-desc">County and state roads go to their agency, and the resident is told where it went. No forwarding by hand.</div></div></div>
+            <div class="ai-item reveal"><div class="ai-num">2</div><div><div class="ai-item-title">The exact asset</div><div class="ai-item-desc">Residents pick the streetlight, hydrant or sign on the map. Staff get its ID and every earlier report on it.</div></div></div>
+            <div class="ai-item reveal"><div class="ai-num">3</div><div><div class="ai-item-title">Parcel, zone and flood area</div><div class="ai-item-desc">Matched automatically from the town’s layers, so nobody looks them up.</div></div></div>
+            <div class="ai-item reveal"><div class="ai-num">4</div><div><div class="ai-item-title">What’s nearby</div><div class="ai-item-desc">Schools and other critical sites, and earlier reports at the same spot, are flagged for triage.</div></div></div>
+            <div class="ai-item reveal"><div class="ai-num">5</div><div><div class="ai-item-title">Your GIS, not ours</div><div class="ai-item-desc">Layers import from a file or an ArcGIS link and stay in sync. Google, Esri, Azure or Apple maps.</div></div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2929,7 +2984,7 @@
         </div>
       </div>
     </div>
-    <div class="footer-copy">© 2024–2026 Pinpoint 311. MIT License. No vendor lock-in, ever.</div>
+    <div class="footer-copy">© 2024–2026 Pinpoint 311 · MIT License</div>
   </footer>
 
   <script>
@@ -3053,53 +3108,102 @@
       }, 2400);
     })();
 
-    // ── ROLES WALKTHROUGH: tabs, steps, auto-advance while on screen ──
+    // ── ROLES WALKTHROUGH: scroll moves through the steps on large screens; tap/auto elsewhere ──
     (function () {
       const root = document.querySelector('.rf-roles'); if (!root) return;
+      const track = root.querySelector('.rl-track');
       const tabs = [...root.querySelectorAll('.rl-tab')], panels = [...root.querySelectorAll('.rl-panel')];
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const STEP_MS = 5200; let timer = null, start = 0, paused = false, visible = false, raf = null;
-      if (!still) root.classList.add('rl-roles-auto');
-      const cur = () => panels.find((p) => !p.hidden);
-      function show(panel, i) {
-        const steps = [...panel.querySelectorAll('.rl-step')]; i = (i + steps.length) % steps.length;
-        steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      const flat = []; panels.forEach((p, t) => p.querySelectorAll('.rl-step').forEach((_, i) => flat.push([t, i])));
+      const bigScreen = () => window.matchMedia('(min-width: 961px) and (min-height: 640px)').matches;
+      let scrollMode = false, cur = -1, timer = null, paused = false, visible = false;
+      const STEP_MS = 5200, STEP_VH = 34;
+
+      function paint(t, i) {
+        tabs.forEach((tb, k) => { const on = k === t; tb.setAttribute('aria-selected', on); tb.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
+        const panel = panels[t], steps = [...panel.querySelectorAll('.rl-step')];
+        steps.forEach((st, k) => st.classList.toggle('is-on', k === i));
         const st = steps[i], stage = panel.querySelector('.rl-stage'), ring = stage.querySelector('.rl-ring');
         const [x, y, w, h] = st.dataset.focus.split(',').map(Number);
-        let img = stage.querySelector('img');
+        const place = () => { ring.style.left = x + '%'; ring.style.top = y + '%'; ring.style.width = w + '%'; ring.style.height = h + '%'; };
         const src = st.dataset.img;
-        const place = () => { ring.style.left = x + '%'; ring.style.top = y + '%'; ring.style.width = w + '%'; ring.style.height = h + '%';
-          if (!still) { img.style.transformOrigin = (x + w / 2) + '% ' + (y + h / 2) + '%'; img.style.transform = 'scale(1.05)'; } };
-        if (!img.src.endsWith(src)) {
-          const next = new Image(); next.src = src; next.alt = st.dataset.alt; next.width = +st.dataset.w; next.height = +st.dataset.h; next.className = 'out';
-          const swap = () => { stage.insertBefore(next, ring); const old = img; img = next; requestAnimationFrame(() => { next.classList.remove('out'); old.classList.add('out'); place(); setTimeout(() => old.remove(), 400); }); };
-          next.decode ? next.decode().then(swap, swap) : (next.onload = swap);
-          img.style.transform = 'scale(1)';
-        } else { img.style.transform = 'scale(1)'; requestAnimationFrame(place); }
-        panel.dataset.i = i; restart();
+        if (stage.dataset.want === src) { requestAnimationFrame(place); return; }
+        stage.dataset.want = src;
+        const next = new Image(); next.src = src; next.alt = st.dataset.alt; next.width = +st.dataset.w; next.height = +st.dataset.h; next.className = 'out';
+        const swap = () => {
+          if (stage.dataset.want !== src) return;
+          stage.insertBefore(next, ring);
+          requestAnimationFrame(() => { next.classList.remove('out'); [...stage.querySelectorAll('img')].forEach((o) => { if (o !== next) { o.classList.add('out'); setTimeout(() => o.remove(), 400); } }); place(); });
+        };
+        next.decode ? next.decode().then(swap, swap) : (next.onload = swap);
       }
-      function tick() {
-        const p = cur(); if (!p) return; const bar = p.querySelector('.rl-step.is-on .rl-bar span');
-        if (paused || !visible) { start = performance.now() - (bar ? parseFloat(bar.style.height || 0) / 100 * STEP_MS : 0); raf = requestAnimationFrame(tick); return; }
-        const t = (performance.now() - start) / STEP_MS; if (bar) bar.style.height = Math.min(100, t * 100) + '%';
-        if (t >= 1) { const steps = p.querySelectorAll('.rl-step'); const i = +p.dataset.i;
-          if (i + 1 < steps.length) show(p, i + 1); else { const ti = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'); select((ti + 1) % tabs.length, false); } return; }
-        raf = requestAnimationFrame(tick);
+      function go(n) { n = (n + flat.length) % flat.length; if (n === cur) return; cur = n; paint(...flat[n]); }
+      const indexOf = (t, i) => flat.findIndex(([a, b]) => a === t && b === i);
+
+      // scroll mode
+      function trackGeom() { const r = track.getBoundingClientRect(); return { top: r.top + window.scrollY, span: track.offsetHeight - window.innerHeight + 64 }; }
+      function onScroll() {
+        if (!scrollMode) return;
+        const { top, span } = trackGeom(); const prog = Math.min(0.9999, Math.max(0, (window.scrollY - top) / span));
+        const f = prog * flat.length, n = Math.floor(f); go(n);
+        const bar = panels[flat[n][0]].querySelector('.rl-step.is-on .rl-bar span'); if (bar) bar.style.height = ((f - n) * 100) + '%';
       }
-      function restart() { root.querySelectorAll('.rl-bar span').forEach((b) => (b.style.height = '0')); if (still) return; cancelAnimationFrame(raf); start = performance.now(); raf = requestAnimationFrame(tick); }
-      function select(n, focus) {
-        tabs.forEach((t, k) => { const on = k === n; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
-        if (focus) tabs[n].focus(); show(panels[n], 0);
+      function jump(n) {
+        if (!scrollMode) { go(n); restart(); return; }
+        const { top, span } = trackGeom(); window.scrollTo({ top: top + ((n + 0.5) / flat.length) * span, behavior: still ? 'auto' : 'smooth' });
       }
+      function setMode() {
+        scrollMode = bigScreen() && !still;
+        root.classList.toggle('rl-scroll', scrollMode); root.classList.toggle('rl-roles-auto', !scrollMode && !still);
+        track.style.height = scrollMode ? (flat.length * STEP_VH + 100) + 'vh' : '';
+        if (scrollMode) { clearInterval(timer); onScroll(); } else restart();
+      }
+
+      // auto mode (phones, small windows)
+      let start = 0;
+      function restart() {
+        root.querySelectorAll('.rl-bar span').forEach((b) => (b.style.height = '0'));
+        if (scrollMode || still) return; start = performance.now(); clearInterval(timer);
+        timer = setInterval(() => {
+          if (paused || !visible) { start += 100; return; }
+          const t = (performance.now() - start) / STEP_MS;
+          const bar = root.querySelector('.rl-panel:not([hidden]) .rl-step.is-on .rl-bar span'); if (bar) bar.style.height = Math.min(100, t * 100) + '%';
+          if (t >= 1) { go(cur + 1); restart(); }
+        }, 100);
+      }
+
       tabs.forEach((t, k) => {
-        t.addEventListener('click', () => select(k, false));
-        t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); select((k + d + tabs.length) % tabs.length, true); } });
+        t.addEventListener('click', () => jump(indexOf(k, 0)));
+        t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); const n = (k + d + tabs.length) % tabs.length; tabs[n].focus(); jump(indexOf(n, 0)); } });
       });
-      panels.forEach((p) => p.querySelectorAll('.rl-step-btn').forEach((b, i) => b.addEventListener('click', () => { show(p, i); })));
+      panels.forEach((p, t) => p.querySelectorAll('.rl-step-btn').forEach((b, i) => b.addEventListener('click', () => jump(indexOf(t, i)))));
       root.addEventListener('mouseenter', () => (paused = true)); root.addEventListener('mouseleave', () => (paused = false));
       root.addEventListener('focusin', () => (paused = true)); root.addEventListener('focusout', () => (paused = false));
       new IntersectionObserver((es) => es.forEach((e) => (visible = e.isIntersecting)), { threshold: .35 }).observe(root);
-      select(0, false);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(setMode, 150); });
+      panels.forEach((p) => { const im = p.querySelector('.rl-stage img'); p.querySelector('.rl-stage').dataset.want = im.getAttribute('src'); });
+      go(0); setMode();
+    })();
+
+    // ── LOCATION CLIPS: real portal recordings, one after another while on screen ──
+    (function () {
+      const v = document.getElementById('locVideo'); if (!v) return;
+      const chips = [...document.querySelectorAll('.loc-chip')], cap = document.getElementById('locCap');
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; let i = 0, seen = false;
+      if (still) v.controls = true;
+      function load(n, play) {
+        i = (n + chips.length) % chips.length; const c = chips[i];
+        chips.forEach((x, k) => { x.setAttribute('aria-selected', k === i); x.tabIndex = k === i ? 0 : -1; });
+        v.poster = c.dataset.poster; const base = c.dataset.src.replace(/\.mp4$/, ''); v.innerHTML = '<source src="' + base + '.webm" type="video/webm"><source src="' + base + '.mp4" type="video/mp4">'; v.load(); cap.textContent = c.dataset.cap;
+        if (play) v.play().catch(() => {});
+      }
+      chips.forEach((c, k) => c.addEventListener('click', () => load(k, true)));
+      v.addEventListener('ended', () => { if (!still) setTimeout(() => load(i + 1, true), 900); });
+      new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { if (!seen) { seen = true; if (!still) load(0, true); } else if (!still && v.paused && !v.ended) v.play().catch(() => {}); }
+        else if (!v.paused) v.pause();
+      }), { threshold: .4 }).observe(v);
     })();
 
     // ── SCROLL REVEAL ──
@@ -3109,6 +3213,7 @@
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   </script>
   <script type="module" src="/src/analytics.js"></script>
+  <script src="bg-grid.js" defer></script>
 </body>
 
 </html>

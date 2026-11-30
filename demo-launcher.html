@@ -16,9 +16,9 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --navy:       #151929;
-  --navy-card:  #1e2544;
-  --navy-3:     #232b4e;
+  --navy:       #16143a;
+  --navy-card:  #28245f;
+  --navy-3:     #2e2a78;
   --purple:     #6366f1;
   --purple-dim: rgba(99,102,241,0.15);
   --purple-border: rgba(99,102,241,0.28);
@@ -236,7 +236,12 @@ body::before{
   .card-footer{padding:.9rem 1.35rem 1.25rem}
   .launch-btn{font-size:.92rem;padding:.88rem 1.25rem}
 }
-</style>
+  /* pp-app-bg: same backdrop as the app */
+    body { background:#1e1b4b linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#1e1b4b 100%) fixed }
+      /* backdrop: deep ink-indigo with a quiet dot grid (bg-grid.js) */
+    body { background:#16143a radial-gradient(1200px 700px at 50% -10%, rgba(99,102,241,.22), transparent 70%) no-repeat }
+    .bg-grid { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none }
+  </style>
 </head>
 <body>
 
@@ -315,5 +320,6 @@ body::before{
 </div>
 
   <script type="module" src="/src/analytics.js"></script>
+  <script src="bg-grid.js" defer></script>
 </body>
 </html>
