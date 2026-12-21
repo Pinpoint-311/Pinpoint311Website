@@ -1,6 +1,6 @@
 # Pinpoint 311
 
-> Free, open-source (MIT) 311 service-request software for municipalities. The town runs it on its own server and owns the data. Pinpoint 311 is software only.
+> Free, open-source (MIT) 311 service-request software for municipalities. A town hosts it on its own server, or a county, state agency or regional council hosts it for the towns around it. The town owns its data. Pinpoint 311 is software only: it does not host towns and has no access to their data.
 
 ## Summary
 
@@ -8,8 +8,9 @@ Residents report non-emergency problems (a pothole, a broken streetlight, a miss
 
 ## Residents
 
-- Report without an account: category, map pin or address, description, up to three photos.
-- A private tracking link with status, staff replies and history.
+- Report without an account: category, map pin or address, description, up to three photos (picked or dragged onto the form).
+- A private tracking link with status, photos, staff replies and history.
+- Optional updates by email or text message.
 - More than 100 languages with translation turned on.
 - A public map and list of what neighbors reported, without personal details. Some categories can be kept off the public map.
 - On layers the town shows them, residents can pick the exact asset (for example a streetlight).
@@ -18,12 +19,14 @@ Residents report non-emergency problems (a pothole, a broken streetlight, a miss
 
 - Queue scopes: Assigned to Me, My Departments, All Departments; list and map views.
 - Public replies to the resident, internal notes and @-tags.
+- A resident's earlier requests, found by email or phone number.
 - Log phone and walk-in requests in the same queue.
 - Printable work orders with a map, a QR code and the history at that location.
 - Legal holds, hiding a report from public view, sending a report to another agency.
 - Triage context from the town's own data: nearby similar reports, critical sites, weather, parcel or zone.
-- Optional AI suggests a priority and a summary; staff accept or change it. Nothing is applied automatically.
-- Statistics: response times against each category's target, redirects, and a spatial bias check.
+- Optional AI suggests a priority and a summary; staff accept or change it. Nothing is applied automatically. Each request records which AI model analyzed it.
+- Statistics: response times against each category's target, backlog age, redirects, and a spatial bias check.
+- Weekly digest emails; each user picks their own email and text notifications.
 
 ## Administrators
 
@@ -41,12 +44,15 @@ Residents report non-emergency problems (a pothole, a broken streetlight, a miss
 - Records retention set by the clerk; legal holds override it.
 - Tamper-evident, hash-chained audit log of staff and administrator actions.
 - Resident contact details encrypted with a key the town controls (cloud KMS or a key on the server). Secrets can be kept in the town's key vault.
-- Signed releases: a second administrator approves each update, with rollback. Encrypted backups.
+- Signed releases: an administrator requests each update in the Admin Console and a second approves it. A host updater verifies the signature, takes and test-restores a backup, and rolls back if a health check fails. Nothing updates itself.
+- Each release is labelled features, fixes, security or critical security; administrators get an email about each security release.
+- Encrypted backups and health checks of the system and its connected services.
 - Built toward WCAG 2.1 AA, with automated accessibility checks in CI.
 
 ## Integrations
 
-- Open311 GeoReport v2 API with keys the town issues.
+- Open311 GeoReport v2 API (JSON and XML) with keys the town issues.
+- Optional partner sharing: a town can let a county or regional partner read its public request list.
 
 ## Research Lab (optional)
 
@@ -54,9 +60,16 @@ Residents report non-emergency problems (a pothole, a broken streetlight, a miss
 - Six research packs an admin turns on one at a time.
 - CSV and GeoJSON exports that leave out free text and contact details.
 
+## Hosting
+
+- Self-hosted: the town runs it on its own server.
+- Regionally hosted: a county, state agency or regional council runs it on its own servers for the towns around it. Each town keeps its own instance, database, keys and secrets. Pinpoint 311 is the software; the host agency runs it.
+- Optional regional front door: one place for residents across a county or region to report, with each report filed in the right town's own system.
+
 ## Running it
 
 - A Linux host with Docker and the Compose plugin; 2 vCPUs and 4 GB of RAM recommended.
+- The host updater installs with one script.
 - Stack: React 18 and Vite, FastAPI (Python), PostgreSQL with PostGIS, Redis and Celery, Caddy with automatic HTTPS.
 - Costs: the software is free. Optional services are billed by their providers; the project's cost guide estimates about $2 a month for a small town that already has a server.
 
@@ -67,6 +80,11 @@ Residents report non-emergency problems (a pothole, a broken streetlight, a miss
 - Contact form: https://pinpoint311.org/get-started
 - Live demo: https://pinpoint311.org/demo-launcher
 - About: https://pinpoint311.org/about
+
+## Adoption
+
+- In a pilot with a township in Ocean County, New Jersey.
+- In talks with municipalities and counties in New Jersey.
 
 ## Organization
 
