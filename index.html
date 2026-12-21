@@ -2421,6 +2421,11 @@
     .rf-outcomes p { color:var(--muted); line-height:1.6; max-width:38ch }
     @media (max-width: 960px) { .rf-outcomes { grid-template-columns:1fr; gap:2rem } }
     .ai-inner { align-items:start }
+    /* location: the five steps end level with the map card */
+    .loc-section .ai-list { margin-top:1.25rem; gap:.55rem }
+    .loc-section .ai-item { padding:.7rem 1rem }
+    .loc-section .ai-item-title { margin-bottom:.15rem }
+    .loc-section .ai-item-desc { line-height:1.45 }
     /* GIS animation (portal recreated) */
     .gx { max-width:540px; width:100%; justify-self:center }
     .gx-chips { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.9rem }
@@ -2506,6 +2511,8 @@
     .rl-skip:hover { color:#fff; border-color:rgba(255,255,255,.25) }
     .rl-skip:focus-visible { outline:2px solid var(--purple-light); outline-offset:2px }
     .rl-scroll .rl-skip { display:inline-flex; gap:.4rem; align-items:center }
+    .rl-scroll.rl-done .rl-pin { position:static }
+    .rl-scroll.rl-done .rl-skip { display:none }
     .rl-scroll .rl-head { margin:0 0 2rem }
     .rf-h1 em, .section-h2 em, .rf-roles h2 em, .sh-title em, .about-hero h1 em, .cta-section h2 em, .rf-cta h2 em { font-family:'Lora',serif; font-style:italic; font-weight:600; color:#a5b4fc; letter-spacing:-0.01em }
     .fx-group > summary { list-style:none; cursor:default }
@@ -3338,7 +3345,7 @@
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const flat = []; panels.forEach((p, t) => p.querySelectorAll('.rl-step').forEach((_, i) => flat.push([t, i])));
       const bigScreen = () => window.matchMedia('(min-width: 961px) and (min-height: 640px)').matches;
-      let scrollMode = false, cur = -1, timer = null, paused = false, visible = false;
+      let scrollMode = false, done = false, cur = -1, timer = null, paused = false, visible = false;
       const STEP_MS = 5200, STEP_VH = 34;
 
       function paint(t, i) {
@@ -3365,19 +3372,34 @@
       // scroll mode
       const pin = root.querySelector('.rl-pin'); let pinTall = 0;
       function trackGeom() { const r = track.getBoundingClientRect(); return { top: r.top + window.scrollY, span: Math.max(1, track.offsetHeight - (pinTall || pin.offsetHeight)) }; }
+      // once the walkthrough has been scrolled through, it folds to its normal height for the rest of the visit, up or down
+      function keepView(change) {
+        const ref = root.nextElementSibling || document.body, before = ref.getBoundingClientRect().top;
+        change();
+        const moved = ref.getBoundingClientRect().top - before;
+        if (moved) window.scrollBy({ top: moved, behavior: 'instant' });
+      }
+      function fold() {
+        done = true; root.classList.add('rl-done');
+        keepView(() => { track.style.height = ''; go(0); });
+        root.querySelectorAll('.rl-bar span').forEach((b) => (b.style.height = '0'));
+      }
       function onScroll() {
         if (!scrollMode) return;
+        if (done) return;
+        if (track.getBoundingClientRect().bottom < 0) { fold(); return; }
         const { top, span } = trackGeom(); const prog = Math.min(0.9999, Math.max(0, (window.scrollY - top) / span));
         const f = prog * flat.length, n = Math.floor(f); go(n);
         const bar = panels[flat[n][0]].querySelector('.rl-step.is-on .rl-bar span'); if (bar) bar.style.height = ((f - n) * 100) + '%';
       }
       function jump(n) {
-        if (!scrollMode) { go(n); restart(); return; }
+        if (!scrollMode || done) { go(n); if (!scrollMode) restart(); return; }
         const { top, span } = trackGeom(); window.scrollTo({ top: top + ((n + 0.5) / flat.length) * span, behavior: still ? 'auto' : 'smooth' });
       }
       function setMode() {
         scrollMode = bigScreen() && !still;
         root.classList.toggle('rl-scroll', scrollMode); root.classList.toggle('rl-roles-auto', !scrollMode && !still);
+        if (scrollMode && done) return;
         if (scrollMode) {
           // sized so the section ends right under the last tab, with no empty band
           const was = panels.map((p) => p.hidden); let tall = 0;
