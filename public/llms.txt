@@ -10,6 +10,7 @@ Residents report non-emergency problems (a pothole, a broken streetlight, a miss
 
 - Report without an account: category, map pin or address, description, up to three photos (picked or dragged onto the form).
 - A private tracking link with status, photos, staff replies and history.
+- Before filing, the form shows up to three open reports of the same category nearby ("Is this the same problem?"). A resident can join one by email, confirmed by a link, or add details as a comment. It never blocks a new report.
 - Optional updates by email or text message.
 - More than 100 languages with translation turned on.
 - A public map and list of what neighbors reported, without personal details. Some categories can be kept off the public map.
@@ -53,6 +54,18 @@ Residents report non-emergency problems (a pothole, a broken streetlight, a miss
 
 - Open311 GeoReport v2 API (JSON and XML) with keys the town issues.
 - Optional partner sharing: a town can let a county or regional partner read its public request list.
+- Project feeds (with the Projects module): GeoJSON, CSV, WZDx 4.2, Waze closure format and iCalendar, town-wide or per project.
+
+## Projects (optional)
+
+- A module for long-running public works such as resurfacing, sidewalks, a bridge or a water main, in the same system as 311 requests. Off until an admin turns it on.
+- Each project sets its own steps (for example design, bid, construction), each with a department, target and actual dates, and a staff-only task list. Goals, updates with photos, bid details, work zones and an optional expected completion.
+- Staff in a project's departments and admins can change it. Internal comments with @-tags are staff only. A project that is not public stays staff only.
+- A public page per project with a readable address, its steps as a timeline, updates, photos, map and expected completion. Residents can follow it by email; following starts once they open the confirmation link, and followers are deleted 30 days after the project finishes.
+- A report filed inside an active project's area shows the project and is linked to it, or, for categories the project lists, is pointed to the project instead (only an admin can set that). When a project is completed, its open linked reports close and their reporters are told which project.
+- Public projects are published as GeoJSON and CSV, work zones as a WZDx 4.2 feed and a Waze closure feed, and work zones and bid dates as a subscribable calendar. Waze needs the town's Waze for Cities partnership. An admin can also have closures written to the town's own Esri Road Closures layer, which Esri Community Maps can pass on to Apple Maps and TomTom. Feeds carry project facts only, no personal details.
+- Statistics: active, behind-schedule and completed projects, finished on target, linked reports, budget against spent, and roads with repeated reports but no project.
+- Changes are recorded in the audit log. Each planning feature (hotspots, layer import, feeds, closure sync) can be switched off on its own.
 
 ## Research Lab (optional)
 
